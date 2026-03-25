@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOD010837 — Financial Environment & Analysis Revision Hub</title>
+<style>
+:root{--navy:#1a3a5c;--gold:#e8a020;--green:#1e7e45;--red:#b52b2b;--bg:#eef1f7;--card:#fff;--text:#1a1a2e;--muted:#5a6a7e;--border:#dde3ec;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:15px;}
+.site-header{background:linear-gradient(135deg,#0d2440 0%,var(--navy) 100%);color:#fff;padding:2rem 1rem;text-align:center;}
+.site-header .badge{display:inline-block;background:var(--gold);color:#111;padding:.25rem .9rem;border-radius:20px;font-size:.75rem;font-weight:700;margin-bottom:.75rem;letter-spacing:.5px;}
+.site-header h1{font-size:1.75rem;font-weight:700;margin-bottom:.4rem;}
+.site-header p{color:#a8c4e0;font-size:.9rem;}
+.topic-nav{background:#fff;border-bottom:2px solid var(--border);padding:.7rem 1rem;display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+.nav-a{background:var(--bg);border:1.5px solid var(--border);color:var(--navy);padding:.3rem .75rem;border-radius:20px;font-size:.75rem;cursor:pointer;font-weight:600;text-decoration:none;transition:all .2s;}
+.nav-a:hover,.nav-a:focus{background:var(--navy);color:#fff;border-color:var(--navy);}
+.nav-a.mock{background:var(--gold);color:#111;border-color:var(--gold);}
+.nav-a.mock:hover{background:#c8880f;}
+.main-content{max-width:880px;margin:0 auto;padding:1.5rem 1rem;}
+.topic-section{background:var(--card);border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.07);margin-bottom:1.5rem;overflow:hidden;border:1px solid var(--border);}
+.topic-head{background:linear-gradient(135deg,var(--navy),#2a5080);color:#fff;padding:1rem 1.5rem;display:flex;align-items:center;gap:.85rem;}
+.t-num{background:var(--gold);color:#111;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0;}
+.topic-head h2{font-size:1.05rem;font-weight:700;}
+.topic-head span{color:#a8c4e0;font-size:.78rem;display:block;margin-top:.1rem;}
+.topic-body{padding:1.25rem 1.5rem;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+@media(max-width:600px){.two-col{grid-template-columns:1fr;}}
+.info-box{background:#f7f9fc;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:.7rem 1rem;}
+.info-box h4{color:var(--navy);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem;}
+.info-box ul{list-style:none;font-size:.84rem;}
+.info-box ul li{padding:.1rem 0 .1rem .85rem;position:relative;}
+.info-box ul li::before{content:'▸';position:absolute;left:0;color:var(--gold);font-size:.8rem;}
+.key-note{background:#e8f4fd;border:1px solid #b8d9f0;border-radius:8px;padding:.65rem 1rem;font-size:.84rem;margin-bottom:.9rem;color:#1a3a5c;}
+.formula{background:var(--navy);color:#fff;border-radius:6px;padding:.4rem .85rem;font-family:monospace;font-size:.8rem;display:inline-block;margin:.2rem .1rem;}
+.case-box{background:#fff9ee;border:1px solid #f0cc80;border-radius:8px;padding:.7rem 1rem;font-size:.84rem;margin-bottom:.75rem;}
+.case-box strong{color:#7a4f00;}
+.full-box{background:#f7f9fc;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:.7rem 1rem;margin-bottom:1rem;font-size:.84rem;}
+.full-box h4{color:var(--navy);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem;}
+.full-box ul{list-style:none;}
+.full-box ul li{padding:.1rem 0 .1rem .85rem;position:relative;}
+.full-box ul li::before{content:'▸';position:absolute;left:0;color:var(--gold);font-size:.8rem;}
+.quiz-toggle{width:100%;padding:.75rem;background:var(--navy);color:#fff;border:none;cursor:pointer;font-size:.9rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:background .2s;}
+.quiz-toggle:hover{background:#0d2440;}
+.quiz-toggle .arr{transition:transform .3s;font-size:.7rem;}
+.quiz-toggle.open .arr{transform:rotate(180deg);}
+.quiz-area{display:none;padding:1.25rem 1.5rem;background:#f8fafb;border-top:2px solid var(--border);}
+.quiz-area.visible{display:block;}
+.q-block{background:#fff;border:1px solid var(--border);border-radius:8px;padding:1rem;margin-bottom:.9rem;}
+.q-num{font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--gold);letter-spacing:.5px;margin-bottom:.25rem;}
+.q-text{font-weight:600;font-size:.9rem;color:var(--navy);margin-bottom:.7rem;}
+.opts{list-style:none;}
+.opt-item{margin-bottom:.35rem;}
+.opt-lbl{display:flex;align-items:flex-start;gap:.55rem;padding:.5rem .75rem;border:1.5px solid var(--border);border-radius:6px;cursor:pointer;font-size:.85rem;transition:all .15s;background:#fff;user-select:none;}
+.opt-lbl:hover{border-color:var(--navy);background:#f0f4f8;}
+.opt-lbl input{margin-top:2px;accent-color:var(--navy);flex-shrink:0;}
+.opt-lbl.correct{background:#d4f0de;border-color:var(--green);color:#0d4020;}
+.opt-lbl.wrong{background:#fde8e8;border-color:var(--red);color:#5c1010;}
+.opt-lbl.show-correct{background:#d4f0de;border-color:var(--green);}
+.opt-lbl.disabled{pointer-events:none;}
+.explanation{background:#e8f4fd;border-left:3px solid #3498db;border-radius:0 6px 6px 0;padding:.55rem .75rem;font-size:.82rem;margin-top:.5rem;display:none;color:#1a3a5c;line-height:1.5;}
+.explanation.show{display:block;}
+.btn-row{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:.75rem;}
+.btn{padding:.55rem 1.1rem;border:none;border-radius:6px;cursor:pointer;font-size:.85rem;font-weight:600;transition:all .2s;}
+.btn-prim{background:var(--navy);color:#fff;}
+.btn-prim:hover{background:#0d2440;}
+.btn-retry{background:var(--gold);color:#111;}
+.btn-retry:hover{background:#c8880f;}
+.score-bar{background:var(--navy);color:#fff;border-radius:8px;padding:.7rem 1rem;text-align:center;font-weight:600;margin-top:.75rem;display:none;}
+.score-bar.show{display:block;}
+.score-bar .snum{font-size:1.3rem;color:var(--gold);display:block;}
+.mock-section{background:var(--card);border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.1);border:2px solid var(--gold);overflow:hidden;margin-bottom:2rem;}
+.mock-head{background:linear-gradient(135deg,#0d2440,var(--navy));color:#fff;padding:1.5rem;text-align:center;}
+.mock-head h2{font-size:1.25rem;font-weight:700;margin-bottom:.3rem;}
+.mock-head p{color:#a8c4e0;font-size:.85rem;}
+.mock-body{padding:1.5rem;}
+.mock-topic-sep{font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--gold);letter-spacing:.5px;margin:1.25rem 0 .5rem;padding-bottom:.3rem;border-bottom:1px solid var(--border);}
+.final-score{background:linear-gradient(135deg,var(--navy),#0d2440);color:#fff;border-radius:10px;padding:1.5rem;text-align:center;margin-top:1rem;display:none;}
+.final-score.show{display:block;}
+.final-score .big{font-size:2.8rem;font-weight:700;color:var(--gold);line-height:1;}
+.final-score .grade{font-size:1rem;margin-top:.35rem;color:#a8c4e0;}
+.final-score .feedback{font-size:.9rem;margin-top:.75rem;}
+footer{text-align:center;padding:1.5rem;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="badge">MOD010837 — Anglia Ruskin University</div>
+  <h1>📚 Financial Environment &amp; Analysis</h1>
+  <p>Foundation-level revision hub — 9 core topics, self-test quizzes &amp; 28-question mock exam</p>
+</header>
+
+<nav class="topic-nav" id="topicNav"></nav>
+<main class="main-content" id="mainContent"></main>
+<div style="max-width:880px;margin:0 auto;padding:0 1rem;" id="mockWrap"></div>
+<footer>MOD010837 Financial Environment and Analysis — Revision Hub — Based on module lecture content only</footer>
+
+<script>
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+function pickN(arr,n){const c=[...arr];shuffle(c);return c.slice(0,n);}
+
+// ─── TOPIC DATA ───────────────────────────────────────────────────────────────
+const TOPICS=[
+
+// ══ TOPIC 1 ══════════════════════════════════════════════════════════════════
+{id:'t1',num:1,title:'Financial Literacy & Data Sources',sub:'Lecture 1',
+content:`
+<div class="key-note">💡 <strong>Financial literacy</strong> (Lusardi &amp; Mitchell, 2014): the ability to process economic information and make informed decisions about financial planning, wealth accumulation, and debt.</div>
+<div class="two-col">
+<div class="info-box"><h4>Why Financial Literacy Matters</h4><ul>
+<li><strong>Personal:</strong> budgeting, credit decisions, investment screening, forecasting</li>
+<li><strong>Organisational:</strong> investment screening, risk assessment, cost control, KPIs (EPS, ROE, operating margins)</li>
+<li><strong>Regulatory:</strong> Companies Act 2006 (true and fair view), IFRS standards, corporate governance</li>
+</ul></div>
+<div class="info-box"><h4>Primary vs Secondary Sources</h4><ul>
+<li><strong>Primary (original data):</strong> company annual reports, financial statements, SEC/Companies House filings, earnings calls, investor presentations</li>
+<li><strong>Secondary (interpreted data):</strong> Bloomberg Terminal, LSEG/Refinitiv, Yahoo Finance/Google Finance, Financial Times, WSJ, MarketWatch</li>
+<li><strong>Government sources:</strong> ONS (UK), Bureau of Economic Analysis (US) — GDP, CPI, employment, trade data</li>
+</ul></div>
+</div>
+<div class="two-col">
+<div class="info-box"><h4>Qualitative Data (non-numerical)</h4><ul>
+<li>Management Discussion &amp; Analysis (MD&amp;A)</li>
+<li>Strategy and risk reports</li>
+<li>ESG disclosures, governance statements</li>
+<li>Industry and analyst commentary</li>
+<li>Press releases</li>
+</ul></div>
+<div class="info-box"><h4>Quantitative Data (numerical)</h4><ul>
+<li>Revenue, EPS, ROE, P/E ratio</li>
+<li>Share prices and market capitalisation</li>
+<li>Bond yields and interest rates</li>
+<li><strong>Market cap</strong> = share price × shares in issue</li>
+<li><strong>Beta</strong> = share price volatility vs the overall market</li>
+<li><strong>P/E ratio</strong> = price investors pay per £1 of earnings</li>
+</ul></div>
+</div>`,
+questions:[
+{text:"What does financial literacy mean according to Lusardi & Mitchell (2014)?",
+options:["Processing economic data to make informed decisions","Performing advanced accounting entries in practice","Predicting future movements of all stock prices","Designing government policies for fiscal management"],
+correctText:"Processing economic data to make informed decisions",
+explanation:"Lusardi & Mitchell (2014) define it as the ability to process economic information and make informed decisions about financial planning, wealth accumulation, and debt."},
+{text:"Which of the following is a primary source of financial data?",
+options:["A Bloomberg Terminal analytics platform","A Yahoo Finance share price chart","A company's published annual report","A Financial Times market commentary"],
+correctText:"A company's published annual report",
+explanation:"Annual reports are primary sources — original documents produced directly by the company. Bloomberg, Yahoo Finance, and the FT are secondary sources that interpret or aggregate primary data."},
+{text:"Which of the following is a secondary source of financial data?",
+options:["A company's audited income statement","A company's SEC regulatory filing","A company's board governance report","LSEG Refinitiv market analytics platform"],
+correctText:"LSEG Refinitiv market analytics platform",
+explanation:"LSEG/Refinitiv is a secondary source — it reorganises and analyses data originally produced by companies, regulators and governments to make it easier to compare and use."},
+{text:"Revenue, EPS, and share prices are examples of which type of data?",
+options:["Qualitative narrative management reporting","Regulatory compliance documentation filings","Secondary interpretive market commentary only","Quantitative numerical measurable financial data"],
+correctText:"Quantitative numerical measurable financial data",
+explanation:"Quantitative data is numerical and measurable — it includes figures such as revenue, earnings per share, share prices, and financial ratios. Qualitative data is non-numerical, like management commentary."},
+{text:"What does market capitalisation measure for a company?",
+options:["Total profit generated after taxation deductions","Total assets minus all outstanding liabilities","Total value of all the company's shares issued","Total revenue earned during the financial year"],
+correctText:"Total value of all the company's shares issued",
+explanation:"Market capitalisation = share price × total number of shares in issue. It shows the total market value of a company and is used to compare company sizes."},
+{text:"What does the P/E ratio measure in financial analysis?",
+options:["Profit earned by employees across departments","Payment terms offered to all trade creditors","Profit generated relative to capital employed","Price investors pay per pound of company earnings"],
+correctText:"Price investors pay per pound of company earnings",
+explanation:"The Price-to-Earnings ratio shows how much investors are willing to pay for each £1 of a company's earnings. It is a widely used valuation measure."},
+{text:"What does Beta measure in share analysis?",
+options:["A company's total debt versus total equity ratio","A company's profitability relative to all competitors","A share's price volatility relative to the market","A bond's interest yield versus government bonds"],
+correctText:"A share's price volatility relative to the market",
+explanation:"Beta measures how much a company's share price moves relative to the overall market — a beta above 1 means the share is more volatile than the market average."},
+{text:"Why do professional traders prefer Bloomberg over Yahoo Finance?",
+options:["Bloomberg only covers UK and European markets","Bloomberg is entirely free and open access globally","Bloomberg provides real-time data and advanced tools","Bloomberg only supplies basic equity price information"],
+correctText:"Bloomberg provides real-time data and advanced tools",
+explanation:"Bloomberg is preferred by professionals for real-time market data, historical price series, advanced analytics, ESG metrics, and trading tools. Yahoo Finance is free and suited to basic research."},
+{text:"What does MD&A stand for in an annual report?",
+options:["Monetary Declarations and Annual Accounting","Market Disclosure and Assurance document","Management Discussion and Analysis section","Market Data and Analytics reporting system"],
+correctText:"Management Discussion and Analysis section",
+explanation:"MD&A is the Management Discussion and Analysis section — qualitative commentary from management explaining financial performance, risks, strategies, and outlook. It is an example of qualitative data."},
+{text:"Which law requires directors to show a 'true and fair view' of company finances?",
+options:["The UK GDPR Data Protection Act 2018","The Financial Services and Markets Act 2000","The International Financial Reporting Standards","The Companies Act 2006 directors' requirements"],
+correctText:"The Companies Act 2006 directors' requirements",
+explanation:"The Companies Act 2006 requires directors to provide a true and fair view of a company's financial position. This is a core reason why financial literacy matters for those running or analysing businesses."}
+]},
+
+// ══ TOPIC 2 ══════════════════════════════════════════════════════════════════
+{id:'t2',num:2,title:'Digital Transformation & FinTech',sub:'Lecture 2',
+content:`
+<div class="key-note">💡 <strong>Digital Transformation</strong> (Vial, 2019): integrating digital technologies to drive changes in business processes, organisational structures, value creation, and data ecosystems. It is not simply automation.</div>
+<div class="key-note">💡 <strong>FinTech</strong> (Arner, Barberis &amp; Buckley, 2015): "the application of technology to improve financial activities, processes, and intermediation." A cluster of innovations, not one single technology.</div>
+<div class="two-col">
+<div class="info-box"><h4>Vial's Transformation Cycle (7 stages)</h4><ul>
+<li><strong>1. Disruptions:</strong> changing customer behaviour, competition, data availability</li>
+<li><strong>2. Strategic responses:</strong> digital business and transformation strategy</li>
+<li><strong>3. Digital technologies:</strong> mobile, analytics, IoT, social media, platforms</li>
+<li><strong>4. Value creation:</strong> new propositions, channels, networks, agility</li>
+<li><strong>5. Structural changes:</strong> culture, leadership, employee skills</li>
+<li><strong>6. Barriers:</strong> resistance to change, organisational inertia</li>
+<li><strong>7. Impacts:</strong> positive (efficiency, performance) / negative (security, privacy risks)</li>
+</ul></div>
+<div class="info-box"><h4>Key Abbreviations</h4><ul>
+<li><strong>API</strong> = Application Programming Interface</li>
+<li><strong>BNPL</strong> = Buy Now Pay Later</li>
+<li><strong>DeFi</strong> = Decentralised Finance</li>
+<li><strong>DLT</strong> = Distributed Ledger Technology</li>
+<li><strong>P2P</strong> = Peer-to-peer</li>
+</ul></div>
+</div>
+<div class="two-col">
+<div class="info-box"><h4>Finance Transformation</h4><ul>
+<li>Paper-based &amp; manual → digital, automated, data-driven</li>
+<li>Institution-centred → system-centred</li>
+<li>Closed models → open, API-enabled ecosystems</li>
+<li>AI changes credit, fraud, and compliance decisions</li>
+<li>Individuals can raise capital directly (crowdfunding)</li>
+<li>SMEs access alternative funding channels</li>
+<li>Non-banks can offer payments and lending services</li>
+</ul></div>
+<div class="info-box"><h4>UK/Global Regulators</h4><ul>
+<li><strong>FCA:</strong> regulates conduct of UK financial firms</li>
+<li><strong>ICO:</strong> data protection under UK GDPR / Data Protection Act 2018</li>
+<li><strong>CMA:</strong> competition and market power (e.g. Apple Pay, Google Pay)</li>
+<li><strong>ESMA:</strong> EU investment platform regulation</li>
+<li><strong>EBA:</strong> EU banking, payments, digital finance</li>
+<li><strong>FSB/OECD/BIS:</strong> global standard-setters (not direct regulators)</li>
+<li>⚠️ Platforms are regulated by their <em>activity</em>, not their business label</li>
+</ul></div>
+</div>
+<div class="two-col">
+<div class="info-box"><h4>FinTech Service Categories</h4><ul>
+<li><strong>Payments &amp; Money Movement:</strong> mobile payments, digital wallets, cross-border remittances (e.g. PayPal, Revolut, Wise)</li>
+<li><strong>Digital Lending &amp; Credit:</strong> BNPL, algorithmic credit scoring, marketplace lending (e.g. Klarna, Zopa, Funding Circle)</li>
+<li><strong>WealthTech:</strong> robo-advisors, micro-investing apps, digital brokerage — democratises investment (e.g. Nutmeg, Moneybox)</li>
+<li><strong>InsurTech:</strong> usage-based insurance, telematics, automated claims processing — personalised risk pricing (e.g. Cuvva, Lemonade)</li>
+<li><strong>RegTech:</strong> identity verification, compliance monitoring, risk analytics — reduces regulatory burden (e.g. Onfido, ComplyAdvantage)</li>
+<li><strong>DeFi:</strong> blockchain-based finance with no central operator — regulated by code, not organisations</li>
+</ul></div>
+<div class="info-box"><h4>Blockchain &amp; Emerging Tech Risks</h4><ul>
+<li><strong>Blockchain:</strong> a shared digital ledger storing information in blocks that cannot be altered — enables transparent, tamper-resistant verification without a central institution</li>
+<li><strong>Algorithmic bias:</strong> AI systems can reinforce inequalities if trained on biased historical data — e.g. unfair loan rejections or higher insurance premiums for certain groups</li>
+<li><strong>Traditional model:</strong> banks act as intermediaries between depositors and borrowers (centralised risk assessment)</li>
+<li><strong>Platform model:</strong> platforms match users directly; capital flows peer-to-peer; platforms earn fees rather than holding risk (re-intermediation, not full disintermediation)</li>
+</ul></div>
+</div>
+<div class="two-col">
+<div class="info-box"><h4>4 Types of Crowdfunding</h4><ul>
+<li><strong>Donation-based:</strong> contributors expect no financial return (charitable projects)</li>
+<li><strong>Reward-based:</strong> backers receive non-financial rewards (creative ventures)</li>
+<li><strong>Equity crowdfunding:</strong> investors receive ownership stakes — subject to FCA regulation (e.g. Crowdcube, Seedrs)</li>
+<li><strong>Lending-based (P2P):</strong> contributors lend money expecting repayment with interest (e.g. LendingClub, Zopa)</li>
+</ul></div>
+<div class="info-box"><h4>Platform Finance — Benefits &amp; Risks</h4><ul>
+<li><strong>Benefits:</strong> financial inclusion, lower costs (efficiency), innovation in funding models, individuals become investors (participation)</li>
+<li><strong>Risks:</strong> credit/default risk (higher exposure to borrower failure), platform risk (insolvency, digital infrastructure failure), information asymmetry (retail investors lack expertise), regulatory and consumer protection gaps</li>
+<li><strong>Cybersecurity risks:</strong> smart contract bugs (DeFi exploits), identity theft in digital onboarding, cloud infrastructure vulnerabilities</li>
+</ul></div>
+</div>`,
+questions:[
+{text:"What is the best definition of FinTech according to Arner et al. (2015)?",
+options:["Financial testing of new banking software","Financial transfer across digital platforms only","Application of technology to improve finance","Financial tracking of all market transactions"],
+correctText:"Application of technology to improve finance",
+explanation:"Arner, Barberis and Buckley define FinTech as 'the application of technology to improve financial activities, processes, and intermediation.' It is a broad cluster of innovations, not one single technology."},
+{text:"Digital transformation is best described as which of the following?",
+options:["Replacing all bank staff with software robots","Upgrading only websites and customer-facing apps","Moving all financial records into cloud storage","Integrating technology to change how organisations operate"],
+correctText:"Integrating technology to change how organisations operate",
+explanation:"Vial (2019) defines digital transformation as integrating digital technologies to drive changes in business processes, structures, value creation, and data ecosystems. It is not simply automation."},
+{text:"In Vial's transformation cycle, what are 'Disruptions'?",
+options:["Internal resistance and organisational inertia barriers","Operational changes made to employee roles and skills","Outcomes such as efficiency and security risk impacts","External pressures like changing customer behaviour and competition"],
+correctText:"External pressures like changing customer behaviour and competition",
+explanation:"In Vial's framework, Disruptions are external pressures that push organisations to change — including changes in customer behaviour, increased competition, and greater availability of data."},
+{text:"What does API stand for in open banking services?",
+options:["Automated Payment Institution system group","Annual Performance Indicator report measure","Authorised Payment Index standard body","Application Programming Interface connection rules"],
+correctText:"Application Programming Interface connection rules",
+explanation:"An API (Application Programming Interface) is a set of rules allowing different software systems to communicate. In open banking, APIs let apps securely access bank transaction data with user permission."},
+{text:"What does DeFi stand for in financial technology?",
+options:["Deferred Finance income accounting entry","Default Finance arrangement management plan","Derivative Financial instruments index rate","Decentralised Finance using blockchain technology"],
+correctText:"Decentralised Finance using blockchain technology",
+explanation:"DeFi (Decentralised Finance) uses blockchain technology to offer financial services — lending, trading, savings — without traditional bank intermediaries. Services run through code-based smart contracts."},
+{text:"Which UK regulator oversees data protection under UK GDPR?",
+options:["The Financial Conduct Authority UK office","The Prudential Regulation Authority board","The Competition and Markets Authority body","The Information Commissioner's Office organisation"],
+correctText:"The Information Commissioner's Office organisation",
+explanation:"The ICO (Information Commissioner's Office) regulates data protection and privacy in the UK under UK GDPR and the Data Protection Act 2018. This applies to all platforms using personal data."},
+{text:"Why is regulating platform-based FinTech particularly complex?",
+options:["Platforms always hold customer funds directly","Platforms operate in just one jurisdiction only","One global regulator oversees all platforms uniformly","Platforms cross borders and combine multiple services"],
+correctText:"Platforms cross borders and combine multiple services",
+explanation:"Platform-based FinTech is complex to regulate because platforms operate across borders, combine multiple activities (payments, lending, data), do not always hold customer funds, and rely on algorithms."},
+{text:"P2P lending connects which two types of participant?",
+options:["Public institutions and private pension funds","Portfolio managers and professional hedge funds","Payment processors and point-of-sale retailers","Private individuals lending to other individuals directly"],
+correctText:"Private individuals lending to other individuals directly",
+explanation:"P2P (peer-to-peer) lending connects individuals who want to borrow with individuals who want to lend, cutting out traditional bank intermediaries and often offering better rates for both parties."},
+{text:"What does BNPL stand for in consumer finance?",
+options:["Bond Note and Payment Limit structure","Bank Net and Profit Line report","Balance Note and Payment Ledger entry","Buy Now and Pay Later agreement"],
+correctText:"Buy Now and Pay Later agreement",
+explanation:"BNPL (Buy Now Pay Later) lets consumers purchase goods immediately and pay in interest-free instalments. It is offered by FinTech firms like Klarna and Clearpay and is regulated by the FCA."},
+{text:"Which of the following is a negative impact of digital transformation?",
+options:["Greater operational efficiency across departments","Improved organisational performance outcomes","Broader access to financial services globally","Security and data privacy risks for all users"],
+correctText:"Security and data privacy risks for all users",
+explanation:"Vial's framework identifies both positive impacts (efficiency, performance) and negative impacts (security risks, data protection concerns). Digital transformation creates risks as well as benefits."},
+{text:"What is blockchain in the context of financial technology?",
+options:["A centralised bank database managed by governments","A type of digital wallet for contactless payments","A shared digital ledger where blocks cannot be altered","A software tool for automated customer verification"],
+correctText:"A shared digital ledger where blocks cannot be altered",
+explanation:"Blockchain is a shared digital ledger that stores information in blocks that cannot be altered, allowing parties to verify transactions without relying on a central institution. DLT (Distributed Ledger Technology) is the broader term."},
+{text:"WealthTech services like Nutmeg and Moneybox are examples of which FinTech category?",
+options:["RegTech for compliance and risk monitoring","InsurTech for usage-based insurance pricing","PayTech for digital payments and remittances","WealthTech for digital investment management"],
+correctText:"WealthTech for digital investment management",
+explanation:"WealthTech includes robo-advisors, micro-investing apps, and digital brokerage platforms. Examples include Nutmeg and Moneybox. They democratise investment by lowering the cost of wealth management."},
+{text:"Algorithmic bias in financial AI systems is a concern because:",
+options:["Algorithms always produce fair and unbiased results","AI decisions are always transparent and easy to challenge","AI decisions can embed historical inequalities into outcomes","Machine learning always corrects for past discrimination"],
+correctText:"AI decisions can embed historical inequalities into outcomes",
+explanation:"Algorithmic bias occurs when AI systems trained on historically biased data reproduce those inequalities — e.g. unfairly rejecting loan applications or charging higher premiums for certain groups. AI decisions can appear objective but may embed human bias in automated form."},
+{text:"Which of the following is the correct definition of equity crowdfunding?",
+options:["Contributors receive a product or non-financial reward","Funders donate without expecting any financial return","Lenders provide funds expecting repayment with interest","Investors receive ownership stakes in the business funded"],
+correctText:"Investors receive ownership stakes in the business funded",
+explanation:"Equity crowdfunding gives investors an ownership stake in the company in return for funding. It is subject to FCA regulation (e.g. Crowdcube, Seedrs). Other types: donation-based, reward-based, and lending-based crowdfunding."}
+]},
+
+// ══ TOPIC 3 ══════════════════════════════════════════════════════════════════
+{id:'t3',num:3,title:'ESG & Ethical Finance',sub:'Lecture 3',
+content:`
+<div class="key-note">💡 <strong>ESG</strong>: Environmental, Social, and Governance factors — non-financial aspects of corporate activity that may create risks or opportunities with material financial consequences. ESG supplements, not replaces, traditional financial analysis.</div>
+<div class="case-box"><strong>⚠️ Volkswagen (2015):</strong> Installed illegal 'defeat device' software to cheat emissions tests. Result: <strong>$16.9 billion in market value wiped out in two days</strong>, CEO resigned, over $33 billion in fines and penalties.</div>
+<div class="two-col">
+<div class="info-box"><h4>Three ESG Pillars</h4><ul>
+<li><strong>Environmental:</strong> climate risk, carbon emissions, resource use, environmental regulation</li>
+<li><strong>Social:</strong> labour practices, supply-chain standards, data protection, community relations</li>
+<li><strong>Governance:</strong> board oversight, executive incentives, risk management, ethics, internal controls</li>
+</ul></div>
+<div class="info-box"><h4>ESG Risk Channels</h4><ul>
+<li>Regulatory risk</li>
+<li>Litigation risk</li>
+<li>Reputational risk</li>
+<li>Cost of capital (ESG failures raise borrowing costs)</li>
+<li>ESG risks often materialise over a <em>longer time horizon</em> than traditional financial metrics — especially important for pension funds, insurers, long-term investors</li>
+</ul></div>
+</div>
+<div class="two-col">
+<div class="info-box"><h4>Key Frameworks &amp; Theories</h4><ul>
+<li><strong>GRI</strong>: Global Reporting Initiative — broad stakeholder-focused sustainability disclosure</li>
+<li><strong>TCFD</strong>: Task Force on Climate-related Financial Disclosures — climate risk focus</li>
+<li><strong>Double Materiality</strong> (EU Commission, 2019): <em>financial materiality</em> (outside-in: how ESG affects the firm) + <em>impact materiality</em> (inside-out: how the firm affects society)</li>
+<li><strong>Signalling Theory</strong> (Spence, 1973): strong ESG signals good management; costly to fake; reduces investor uncertainty and cost of capital</li>
+<li><strong>Shared Value</strong> (Porter, 2011): companies can create economic value AND societal value simultaneously — ESG as competitive advantage</li>
+</ul></div>
+<div class="info-box"><h4>ESG in Finance &amp; Limitations</h4><ul>
+<li><strong>Green bonds:</strong> proceeds for specific green projects; risk = vague definitions of "green", weak reporting, limited verification</li>
+<li><strong>Sustainability-linked loans:</strong> interest rate tied to ESG performance targets</li>
+<li><strong>Greenwashing:</strong> misleading claims about environmental performance</li>
+<li><strong>ESG score variability:</strong> two providers can rate the same company very differently — scores depend on methodology, weighting, and disclosure quality, not just actual performance</li>
+</ul></div>
+</div>`,
+questions:[
+{text:"What does ESG stand for in investment and corporate analysis?",
+options:["Earnings, Stability, and Growth indicators","Economic, Statistical, and Governance factors","Equity, Security, and Governance standards","Environmental, Social, and Governance factors"],
+correctText:"Environmental, Social, and Governance factors",
+explanation:"ESG stands for Environmental, Social, and Governance. These are non-financial factors that can create financially material risks or opportunities for companies and investors."},
+{text:"What happened to Volkswagen's market value following the 2015 emissions scandal?",
+options:["It increased after the chief executive resigned","It remained stable due to strong customer loyalty","$16.9 billion in value was lost in two days","$33 billion was recovered within one trading week"],
+correctText:"$16.9 billion in value was lost in two days",
+explanation:"When the defeat device software was exposed, $16.9 billion in market value was wiped out in just two days. The company eventually faced over $33 billion in total fines and penalties."},
+{text:"What does the TCFD framework specifically focus on disclosing?",
+options:["Broad social and labour practice reporting","Supply chain standards and employee conditions","Board composition and executive pay structures","Climate-related financial risks and opportunities"],
+correctText:"Climate-related financial risks and opportunities",
+explanation:"TCFD (Task Force on Climate-related Financial Disclosures) focuses specifically on how climate risk affects company strategy, risk management, and financial planning — it is investor-focused."},
+{text:"Double Materiality, established in 2019 by the EU Commission, assesses ESG through:",
+options:["One lens focused only on shareholder value","Four lenses covering all major stakeholder groups","Three lenses covering risk, return, and regulation","Two lenses — financial impact and societal impact"],
+correctText:"Two lenses — financial impact and societal impact",
+explanation:"Double Materiality uses two lenses: financial materiality (how external ESG risks affect the firm) and impact materiality (how the firm's activities affect society and the environment)."},
+{text:"Signalling Theory, used in ESG, was developed by which academic?",
+options:["Michael Porter for strategic management theory","Milton Friedman for shareholder primacy idea","Eugene Fama for efficient market hypothesis","Michael Spence in 1973 for information asymmetry"],
+correctText:"Michael Spence in 1973 for information asymmetry",
+explanation:"Michael Spence developed Signalling Theory in 1973. In ESG, strong ESG performance works as a credible signal of good management because it is costly and difficult to fake, reducing investor uncertainty."},
+{text:"Why can two different ESG rating providers give the same company very different scores?",
+options:["ESG scores are always calculated using identical rules","All ESG providers use government-mandated formulas","ESG ratings are legally required to match each other","Different providers use different methodologies and weightings"],
+correctText:"Different providers use different methodologies and weightings",
+explanation:"ESG scores vary because providers collect different data, weight ESG dimensions differently, and apply their own methodologies. Disclosure quality can influence scores as much as actual performance."},
+{text:"Green bonds carry a key credibility risk because:",
+options:["They always offer lower returns than standard bonds","They are only available to the very largest companies","They require government backing before they are issued","Definitions of 'green' can be vague and hard to verify"],
+correctText:"Definitions of 'green' can be vague and hard to verify",
+explanation:"Green bonds risk becoming a labelling exercise rather than a genuine financing tool if 'green' is defined broadly, reporting on use of proceeds is weak, or independent verification is limited."},
+{text:"How do sustainability-linked loans differ from green bonds?",
+options:["They fund only specific green infrastructure projects","They are only available to government borrowers only","They require a credit rating upgrade before issue","Their interest rate is linked to ESG performance targets"],
+correctText:"Their interest rate is linked to ESG performance targets",
+explanation:"Sustainability-linked loans tie the interest rate to ESG performance — if targets are met, the rate falls; if missed, it rises. This creates a financial incentive to improve ESG behaviour (ESG as discipline, not just disclosure)."},
+{text:"Shared Value Creation, developed by Michael Porter (2011), suggests that:",
+options:["Companies should always prioritise profit over ethics","Shareholder returns are the only measure of business success","Companies can create both economic value and social value","ESG reporting is only relevant to large listed companies"],
+correctText:"Companies can create both economic value and social value",
+explanation:"Porter's Shared Value theory argues companies can generate economic value in ways that also produce value for society — turning ESG from a cost into a source of competitive advantage."},
+{text:"ESG risks are described as having a 'time horizon problem' because:",
+options:["They only affect companies in the energy sector","They appear immediately in quarterly financial results","They can only be measured using historical data","Short-term profits may look strong while ESG risks build up"],
+correctText:"Short-term profits may look strong while ESG risks build up",
+explanation:"ESG risks often materialise over a longer time horizon than traditional financial metrics. A company's short-term profitability may remain strong even while environmental, social or governance risks are accumulating invisibly."}
+]},
+
+// ══ TOPIC 4 ══════════════════════════════════════════════════════════════════
+{id:'t4',num:4,title:'Financial Statement Analysis',sub:'Lecture 4',
+content:`
+<div class="key-note">💡 Three core financial statements: <strong>Income Statement</strong> (performance over a period) | <strong>Balance Sheet</strong> (position at a point in time) | <strong>Cash Flow Statement</strong> (cash movements during a period)</div>
+<div class="two-col">
+<div class="info-box"><h4>Income Statement — 3 Sections</h4><ul>
+<li><strong>Trading Account:</strong> Revenue − Cost of Goods Sold = <strong>Gross Profit</strong><br>COGS = Opening Stock + Purchases − Closing Stock</li>
+<li><strong>Profit &amp; Loss Account:</strong> Gross Profit − Expenses = <strong>Net/Operating Profit</strong></li>
+<li><strong>Appropriation Account:</strong> Net Profit − Tax − Dividends = <strong>Retained Profit</strong></li>
+</ul>
+<div class="formula">COGS = Opening Stock + Purchases − Closing Stock</div>
+<div class="formula">GP = Revenue – Cost of Sales</div>
+<div class="formula">NP = GP – Expenses</div>
+<div class="formula">Retained Profit = NP – Tax – Dividends</div></div>
+<div class="info-box"><h4>Balance Sheet Structure</h4><ul>
+<li><strong>Fixed (non-current) assets:</strong> used &gt;1 year — buildings, equipment, vehicles</li>
+<li><strong>Current assets:</strong> used &lt;1 year — inventory, trade receivables, cash</li>
+<li><strong>Current liabilities:</strong> due &lt;1 year — trade payables, overdraft, tax</li>
+<li><strong>Non-current liabilities:</strong> due &gt;1 year — long-term loans, mortgages</li>
+<li><strong>Equity:</strong> share capital + retained earnings (owners' claim)</li>
+</ul>
+<div class="formula">Assets = Liabilities + Equity</div>
+<div class="formula">Working Capital = Current Assets – Current Liabilities</div>
+<div class="formula">Net Assets = Total Assets – Total Liabilities</div></div>
+</div>
+<div class="two-col">
+<div class="info-box"><h4>Cash Flow Statement</h4><ul>
+<li>Shows how cash moved in and out of the business during a period</li>
+<li>Three sections: operating activities, investing activities, financing activities</li>
+<li><strong>Profit ≠ Cash:</strong> a credit sale raises profit immediately, but cash arrives later (accrual accounting)</li>
+</ul></div>
+<div class="info-box"><h4>Key Terms</h4><ul>
+<li><strong>Depreciation:</strong> non-cash expense that reduces asset value over its useful life</li>
+<li><strong>Trade receivables (debtors):</strong> money owed TO the business by customers</li>
+<li><strong>Trade payables (creditors):</strong> money owed BY the business to suppliers</li>
+<li><strong>Opening inventory:</strong> stock at the start of the financial year</li>
+<li><strong>Closing inventory:</strong> stock remaining at the end of the financial year</li>
+</ul></div>
+</div>`,
+questions:[
+{text:"What does the income statement measure?",
+options:["Financial position at a single snapshot moment","Assets, liabilities, and equity balances only","Cash movements into and out of the business","Financial performance over a set time period"],
+correctText:"Financial performance over a set time period",
+explanation:"The income statement (P&L) measures performance over a period — usually a financial year. It shows how revenue becomes profit through deduction of costs and expenses."},
+{text:"How is gross profit correctly calculated in the trading account?",
+options:["Revenue minus all operating expenses incurred","Revenue minus tax and all dividend payments","Revenue minus depreciation and interest charges","Revenue minus the direct cost of goods sold"],
+correctText:"Revenue minus the direct cost of goods sold",
+explanation:"Gross Profit = Revenue – Cost of Goods Sold (direct costs only). Operating expenses are then deducted in the P&L section to arrive at net profit."},
+{text:"How is the Cost of Goods Sold calculated using inventory figures?",
+options:["Closing stock plus purchases minus opening stock","Revenue minus gross profit margin percentage","Opening stock plus purchases minus closing stock","Total purchases divided by average stock value"],
+correctText:"Opening stock plus purchases minus closing stock",
+explanation:"COGS = Opening Inventory + Purchases – Closing Inventory. This formula accounts for stock at the start, what was bought during the year, and what remained unsold at the end."},
+{text:"The Appropriation Account section of the income statement shows:",
+options:["How revenue was generated from sales activities","How direct costs reduced the gross profit figure","How expenses reduced the operating profit total","How net profit was distributed between tax, dividends, and retained profit"],
+correctText:"How net profit was distributed between tax, dividends, and retained profit",
+explanation:"The Appropriation Account is the third section of the income statement. It shows how profit is distributed — deducting corporation tax and dividends to arrive at retained profit kept in the business."},
+{text:"The balance sheet equation is:",
+options:["Revenue equals all expenses plus total profit","Cash equals total income minus all outflows","Profit equals total revenue minus all expenses","Total assets equal liabilities plus equity balances"],
+correctText:"Total assets equal liabilities plus equity balances",
+explanation:"Assets = Liabilities + Equity. The balance sheet always balances — what the business owns (assets) must equal how it was financed (liabilities owed to outsiders + equity owed to owners)."},
+{text:"Working capital is calculated as which of the following?",
+options:["Total assets minus all long-term liabilities","Fixed assets minus all short-term obligations","Current assets minus all outstanding liabilities","Current assets minus short-term current liabilities"],
+correctText:"Current assets minus short-term current liabilities",
+explanation:"Working Capital = Current Assets – Current Liabilities. It measures the business's ability to meet short-term obligations and keep operating day-to-day."},
+{text:"Why does profit not always equal cash received by a business?",
+options:["Depreciation adds extra cash to the accounts","Companies always reinvest profit immediately","Tax payments always match the profit exactly","Credit sales record revenue before cash is received"],
+correctText:"Credit sales record revenue before cash is received",
+explanation:"Under accrual accounting, revenue is recorded when a sale is made — not when cash is received. A credit sale in March raises profit in March, but cash may only arrive in April or later."},
+{text:"What does depreciation represent in financial accounting?",
+options:["A cash payment made to replace old equipment","The entire purchase cost recorded in one year","A gain on disposal of surplus business assets","A non-cash expense spreading asset cost over time"],
+correctText:"A non-cash expense spreading asset cost over time",
+explanation:"Depreciation is a non-cash accounting charge that spreads the cost of a fixed asset over its useful life. It reduces profit each year but does not involve an actual cash payment in that period."},
+{text:"What do 'trade receivables' represent on the balance sheet?",
+options:["Money the business owes to its suppliers","Cash held in all the company's bank accounts","Short-term bank loans recently taken out","Money customers owe to the business unpaid"],
+correctText:"Money customers owe to the business unpaid",
+explanation:"Trade receivables (debtors) represent money owed to the business by customers who have bought goods or services on credit but not yet paid. They are a current asset on the balance sheet."},
+{text:"The balance sheet is described as a 'snapshot' because:",
+options:["It summarises all activity across the full year","It covers only the most recent three months","It cannot show any non-current liabilities items","It shows financial position at one specific date"],
+correctText:"It shows financial position at one specific date",
+explanation:"The balance sheet shows the financial position of a business at a specific date — usually the last day of the financial year. It is a snapshot, not a summary of activity over time."},
+{text:"[CALCULATION] A clothing business has Revenue of £480,000. Opening stock = £12,000, Purchases = £280,000, Closing stock = £18,000. What is Gross Profit?",
+options:["Gross Profit is £274,000 in total","Gross Profit is £188,000 in total","Gross Profit is £206,000 in total","Gross Profit is £192,000 in total"],
+correctText:"Gross Profit is £206,000 in total",
+explanation:"Step 1: COGS = Opening Stock + Purchases − Closing Stock = £12,000 + £280,000 − £18,000 = £274,000. Step 2: GP = Revenue − COGS = £480,000 − £274,000 = £206,000."},
+{text:"[CALCULATION] Gross Profit = £206,000. Expenses: Wages £55,000, Rent £24,000, Administration £8,500, Depreciation £4,200, Other overheads £12,300. What is Net Profit?",
+options:["Net Profit is £96,500 in total","Net Profit is £102,000 in total","Net Profit is £112,000 in total","Net Profit is £88,000 in total"],
+correctText:"Net Profit is £102,000 in total",
+explanation:"Total Expenses = £55,000 + £24,000 + £8,500 + £4,200 + £12,300 = £104,000. Net Profit = Gross Profit − Total Expenses = £206,000 − £104,000 = £102,000."},
+{text:"[CALCULATION] A business has: Stock £22,000, Debtors £18,000, Cash at bank £8,000, Trade creditors £15,000. What is the working capital?",
+options:["Working capital is £48,000 in total","Working capital is £63,000 in total","Working capital is £33,000 in total","Working capital is £22,000 in total"],
+correctText:"Working capital is £33,000 in total",
+explanation:"Current Assets = Stock £22,000 + Debtors £18,000 + Cash £8,000 = £48,000. Current Liabilities = Trade Creditors £15,000. Working Capital = £48,000 − £15,000 = £33,000. A positive figure means the business can cover its short-term obligations."},
+{text:"[CALCULATION] A business has Net Profit of £96,000. Corporation tax = £19,200, Dividends paid = £12,000. What is Retained Profit?",
+options:["Retained Profit is £76,800 in total","Retained Profit is £64,800 in total","Retained Profit is £84,000 in total","Retained Profit is £57,600 in total"],
+correctText:"Retained Profit is £64,800 in total",
+explanation:"Retained Profit = Net Profit − Tax − Dividends = £96,000 − £19,200 − £12,000 = £64,800. This sits in the Appropriation Account and is reinvested in the business rather than paid out."}
+]},
+
+// ══ TOPIC 5 ══════════════════════════════════════════════════════════════════
+{id:'t5',num:5,title:'Financial Ratios for Performance Analysis',sub:'Lecture 6',
+content:`
+<div class="key-note">💡 <strong>Ratio analysis:</strong> comparing two or more sets of linked financial data to assess whether a business is profitable, liquid, efficient, and appropriately financed. Ratios are only meaningful when compared.</div>
+<div class="two-col">
+<div class="info-box"><h4>Four Types of Comparison</h4><ul>
+<li><strong>Inter-firm:</strong> comparing against rival companies</li>
+<li><strong>Intra-firm:</strong> comparing different departments within the same business</li>
+<li><strong>Vs a standard:</strong> comparing against recognised industry benchmarks</li>
+<li><strong>Over time:</strong> tracking trends across multiple years</li>
+</ul></div>
+<div class="info-box"><h4>Who Uses Ratios &amp; Why</h4><ul>
+<li><strong>Managers:</strong> efficiency, planning, control</li>
+<li><strong>Employees:</strong> wage rises, profit fairness</li>
+<li><strong>Shareholders:</strong> compare returns vs alternatives</li>
+<li><strong>Suppliers:</strong> payment terms, ability to pay</li>
+<li><strong>Customers:</strong> future security of the firm</li>
+<li><strong>Competitors:</strong> relative strengths/weaknesses</li>
+<li><strong>Government:</strong> economic policy review</li>
+</ul></div>
+</div>
+<div class="two-col">
+<div class="info-box"><h4>Liquidity Ratios</h4><ul>
+<li><strong>Current Ratio</strong> = Current Assets ÷ Current Liabilities <em>(ideal: 2:1)</em></li>
+<li><strong>Acid Test</strong> = (Current Assets − Stock) ÷ Current Liabilities <em>(ideal: 1:1)</em></li>
+</ul>
+<div style="margin-top:.5rem;"></div>
+<h4 style="color:var(--navy);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem;">Profitability Ratios</h4><ul>
+<li><strong>GPM</strong> = (Gross Profit ÷ Revenue) × 100</li>
+<li><strong>NPM</strong> = (Net Profit ÷ Revenue) × 100</li>
+<li><strong>ROCE</strong> = (Operating Profit ÷ Capital Employed) × 100<br><em>Capital Employed = Total Assets − Current Liabilities</em></li>
+</ul></div>
+<div class="info-box"><h4>Efficiency Ratios</h4><ul>
+<li><strong>Asset Turnover</strong> = Revenue ÷ Net Assets <em>(higher = better)</em></li>
+<li><strong>Receivable Days</strong> = (Receivables ÷ Revenue) × 365 <em>(lower = better)</em></li>
+<li><strong>Payable Days</strong> = (Payables ÷ COGS) × 365 <em>(higher helps cash flow)</em></li>
+<li><strong>Inventory Days</strong> = (Avg Inventory ÷ COGS) × 365 <em>(lower = faster)</em></li>
+</ul>
+<div style="margin-top:.5rem;"></div>
+<h4 style="color:var(--navy);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem;">Gearing Ratio</h4><ul>
+<li>= (Total Debt ÷ Total Equity) × 100</li>
+<li>0–25%: too low | 25–75%: acceptable | 75%+: too high</li>
+<li>Highly geared = loans &gt;50% of capital employed</li>
+</ul></div>
+</div>
+<div class="full-box" style="margin-bottom:.75rem;"><h4>Key Formulas — Ratios (for calculations)</h4>
+<div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.3rem;">
+<div class="formula">GPM = (Gross Profit ÷ Revenue) × 100</div>
+<div class="formula">NPM = (Net Profit ÷ Revenue) × 100</div>
+<div class="formula">ROCE = (Op. Profit ÷ Capital Employed) × 100</div>
+<div class="formula">Capital Employed = Total Assets − Current Liabilities</div>
+<div class="formula">Current Ratio = Current Assets ÷ Current Liabilities</div>
+<div class="formula">Acid Test = (Current Assets − Stock) ÷ Current Liabilities</div>
+<div class="formula">Gearing = (Total Debt ÷ Total Equity) × 100</div>
+<div class="formula">Receivable Days = (Receivables ÷ Revenue) × 365</div>
+<div class="formula">Payable Days = (Payables ÷ COGS) × 365</div>
+<div class="formula">Inventory Days = (Avg Inventory ÷ COGS) × 365</div>
+<div class="formula">Asset Turnover = Revenue ÷ Net Assets</div>
+</div></div>
+<div class="full-box"><h4>Gearing: What Changes It vs What Doesn't</h4><ul style="display:grid;grid-template-columns:1fr 1fr;gap:.25rem;">
+<li>↑ Increases gearing: bank loans, debentures</li>
+<li>↓ Decreases gearing: sale of shares, rights issues</li>
+<li>No change: leasing (no capital involved), sale of assets, debt factoring</li>
+<li>To improve: if too high — repay loans or raise share capital</li>
+</ul></div>
+<div class="full-box"><h4>Limitations of Ratio Analysis</h4><ul style="display:grid;grid-template-columns:1fr 1fr;gap:.25rem;">
+<li>Based on historical data only</li><li>Ignores non-financial factors (management, market)</li>
+<li>Different accounting policies reduce comparability</li><li>Companies can manipulate financial statements</li>
+<li>Focuses on short-term, may miss long-term issues</li><li>No two businesses face identical circumstances</li>
+</ul></div>`,
+questions:[
+{text:"The current ratio is correctly calculated as:",
+options:["Current liabilities divided by fixed assets","Net profit divided by total capital employed","Total assets divided by all total liabilities","Current assets divided by current liabilities"],
+correctText:"Current assets divided by current liabilities",
+explanation:"Current Ratio = Current Assets ÷ Current Liabilities. The ideal benchmark is 2:1, meaning the business has £2 of current assets for every £1 of current liabilities."},
+{text:"The acid test ratio differs from the current ratio because it:",
+options:["Uses operating profit rather than current assets","Divides by long-term liabilities instead of current ones","Excludes all fixed assets from the calculation","Excludes inventory from current assets calculation"],
+correctText:"Excludes inventory from current assets calculation",
+explanation:"Acid Test = (Current Assets – Stock) ÷ Current Liabilities. Stock is excluded because it may take time to convert to cash. The ideal benchmark is 1:1."},
+{text:"ROCE measures which aspect of financial performance?",
+options:["Revenue generated relative to total expenditure","Rate of cash outflows compared to total income","Revenue generated relative to all current assets","Return on capital as a percentage of capital employed"],
+correctText:"Return on capital as a percentage of capital employed",
+explanation:"ROCE (Return on Capital Employed) = (Operating Profit ÷ Capital Employed) × 100. It shows what percentage return is generated on every pound of capital invested in the business."},
+{text:"A gearing ratio above 75% signals which concern about a company?",
+options:["The business is in an ideal financial position","The business is growing faster than its competitors","The business has very low levels of financial risk","The business is carrying dangerously high debt levels"],
+correctText:"The business is carrying dangerously high debt levels",
+explanation:"A gearing ratio above 75% is too high — most capital comes from debt. A rise in interest rates would significantly increase costs and financial risk, potentially threatening the business's survival."},
+{text:"Which of the following does NOT change a company's gearing ratio?",
+options:["Taking out a new long-term bank loan","Issuing new ordinary shares to shareholders","Selling assets and using proceeds to repay debt","Leasing equipment rather than purchasing it outright"],
+correctText:"Leasing equipment rather than purchasing it outright",
+explanation:"Leasing does not change gearing because the firm does not own the asset and no capital is raised or repaid. Methods that change gearing include bank loans (increase) and share issues (decrease)."},
+{text:"Inter-firm comparison in ratio analysis means:",
+options:["Comparing one department against another internally","Comparing ratios against recognised industry benchmarks","Comparing the same firm's ratios over multiple years","Comparing performance against one or more rival businesses"],
+correctText:"Comparing performance against one or more rival businesses",
+explanation:"Inter-firm comparison means comparing a company's ratios against rival companies in the same industry. It helps assess relative competitive performance. Intra-firm = comparing departments within the same business."},
+{text:"Inventory days measures which aspect of operational efficiency?",
+options:["How long customers take to settle their bills","How long the business takes to pay its suppliers","How long cash takes to circulate through the business","How long inventory is held before being sold"],
+correctText:"How long inventory is held before being sold",
+explanation:"Inventory Days = (Average Inventory ÷ COGS) × 365. A lower figure is better — it means the business converts stock to sales faster, improving cash flow and reducing storage costs."},
+{text:"A low net profit margin may indicate which problem?",
+options:["Very efficient control of all direct costs only","Strong pricing power and solid revenue growth","High overhead expenses or a weak gross profit","Conservative financing and very low debt levels"],
+correctText:"High overhead expenses or a weak gross profit",
+explanation:"A low net profit margin may be caused by a low gross profit margin, high overhead expenses, or both. It means a smaller portion of each £1 of revenue becomes profit after all costs are covered."},
+{text:"A key limitation of ratio analysis is that it:",
+options:["Compares businesses in different industries perfectly","Uses current data to make highly accurate forecasts","Captures all non-financial performance factors clearly","Relies on historical data that may not predict future performance"],
+correctText:"Relies on historical data that may not predict future performance",
+explanation:"Ratio analysis uses past financial data — it shows what happened but not necessarily why. Historical performance is not a guaranteed guide to future results, especially in changing markets."},
+{text:"Shareholders use ratio analysis primarily for which reason?",
+options:["To assess the efficiency of different departments","To check if the business can afford wage increases","To review the success of government economic policies","To compare investment returns against other alternatives"],
+correctText:"To compare investment returns against other alternatives",
+explanation:"Shareholders use ratios to compare the financial returns from their investment against alternatives — such as shares in a different company or interest from a savings account — to judge if their investment is worthwhile."},
+{text:"[CALCULATION] A sports retailer has Revenue of £320,000 and Cost of Goods Sold of £128,000. What is the Gross Profit Margin?",
+options:["GPM is approximately 50.0 percent","GPM is approximately 40.0 percent","GPM is approximately 60.0 percent","GPM is approximately 75.0 percent"],
+correctText:"GPM is approximately 60.0 percent",
+explanation:"Gross Profit = Revenue − COGS = £320,000 − £128,000 = £192,000. GPM = (£192,000 ÷ £320,000) × 100 = 60%. This means 60p in every £1 of revenue becomes gross profit before operating expenses are deducted."},
+{text:"[CALCULATION] A bakery has Sales Revenue of £240,000 and Net Profit of £48,000. What is the Net Profit Margin?",
+options:["NPM is approximately 25.0 percent","NPM is approximately 30.0 percent","NPM is approximately 15.0 percent","NPM is approximately 20.0 percent"],
+correctText:"NPM is approximately 20.0 percent",
+explanation:"NPM = (Net Profit ÷ Sales Revenue) × 100 = (£48,000 ÷ £240,000) × 100 = 20%. This means 20p of every £1 of revenue becomes net profit after all costs and expenses are deducted."},
+{text:"[CALCULATION] A logistics firm has Operating Profit of £84,000 and Capital Employed of £420,000. What is ROCE?",
+options:["ROCE is approximately 25.0 percent","ROCE is approximately 10.0 percent","ROCE is approximately 30.0 percent","ROCE is approximately 20.0 percent"],
+correctText:"ROCE is approximately 20.0 percent",
+explanation:"ROCE = (Operating Profit ÷ Capital Employed) × 100 = (£84,000 ÷ £420,000) × 100 = 20%. This means the business generates £20 for every £100 of capital invested. Shareholders compare this against bank interest rates."},
+{text:"[CALCULATION] Current Assets = £90,000, Inventory = £30,000, Current Liabilities = £50,000. What is the Acid Test Ratio?",
+options:["Acid Test Ratio is 0.60 to 1","Acid Test Ratio is 1.80 to 1","Acid Test Ratio is 1.20 to 1","Acid Test Ratio is 2.00 to 1"],
+correctText:"Acid Test Ratio is 1.20 to 1",
+explanation:"Acid Test = (Current Assets − Inventory) ÷ Current Liabilities = (£90,000 − £30,000) ÷ £50,000 = £60,000 ÷ £50,000 = 1.2:1. This is above the ideal of 1:1, meaning the business can cover short-term liabilities without needing to sell stock."},
+{text:"[CALCULATION] A firm has Operating Profit of £84,000 and Capital Employed of £420,000. Next year profit rises 25% and capital employed rises 10%. What is the new ROCE?",
+options:["New ROCE is approximately 22.7 percent","New ROCE is approximately 25.0 percent","New ROCE is approximately 19.0 percent","New ROCE is approximately 18.2 percent"],
+correctText:"New ROCE is approximately 22.7 percent",
+explanation:"New OP = £84,000 × 1.25 = £105,000. New CE = £420,000 × 1.10 = £462,000. ROCE = (£105,000 ÷ £462,000) × 100 = 22.7%. Because profit grew faster than capital employed, ROCE improved from 20% to 22.7%."}
+]},
+
+// ══ TOPIC 6 ══════════════════════════════════════════════════════════════════
+{id:'t6',num:6,title:'Financial Markets & Management',sub:'Lecture 7',
+content:`
+<div class="key-note">💡 Finance is concerned with three core decisions: <strong>Financing</strong> (how to raise funds) | <strong>Investment</strong> (where to deploy funds) | <strong>Dividend</strong> (how to distribute returns to shareholders)</div>
+<div class="two-col">
+<div class="info-box"><h4>Debt vs Equity Finance</h4><ul>
+<li><strong>Debt:</strong> borrowed capital — bank loans, debentures, bonds<br>Interest is a <em>legal obligation</em>; must be paid even in loss-making years<br>Appears as a <strong>liability</strong> on the balance sheet<br>Interest = Finance Cost in the P&amp;L (below operating profit)</li>
+<li><strong>Equity:</strong> owners' capital — share capital, retained earnings<br>No mandatory repayment; dividends are <em>discretionary</em><br>Appears under <strong>equity</strong> on the balance sheet</li>
+</ul>
+<div class="formula">Interest = Borrowed amount × interest rate</div>
+<div class="formula">Gross Proceeds = No. of Shares × Issue Price</div>
+<div class="formula">Net Proceeds = Gross Proceeds − Fees − Expenses</div>
+<div class="formula">Market Cap = Share Price × Shares in Issue</div>
+<div class="formula">Total Dividend = No. of Shares × Dividend per Share</div></div>
+<div class="info-box"><h4>9 Factors for Choosing Finance</h4><ul>
+<li><strong>Cost:</strong> interest/admin costs vary by source</li>
+<li><strong>Use of funds:</strong> short-term needs = overdraft; long-term = shares or mortgage</li>
+<li><strong>Status/size:</strong> small firms have fewer options; large firms can float</li>
+<li><strong>Financial situation:</strong> existing debt makes new borrowing harder/more costly</li>
+<li><strong>External environment:</strong> market trends and available sources</li>
+<li><strong>Organisational goals:</strong> expansion requires large funds</li>
+<li><strong>Existing financial structure:</strong> more debt worsens balance sheet ratios</li>
+<li><strong>Risk:</strong> high-risk use → harder to find willing lenders</li>
+<li><strong>Security available:</strong> small firms lack collateral for large loans</li>
+</ul></div>
+</div>
+<div class="two-col">
+<div class="info-box"><h4>IPO &amp; Capital Markets</h4><ul>
+<li><strong>IPO</strong> = Initial Public Offering — first public share sale</li>
+<li><strong>Primary market:</strong> new issues — company receives capital</li>
+<li><strong>Secondary market:</strong> trading existing securities — no new funds to company</li>
+<li><strong>Underwriter:</strong> investment bank managing the IPO</li>
+<li><strong>Market cap</strong> = share price × shares in issue</li>
+<li>Largest IPO: Saudi Aramco $25.6bn (December 2019)</li>
+</ul></div>
+<div class="info-box"><h4>Investment Risk Types</h4><ul>
+<li><strong>Systematic risk:</strong> market-wide; affects all investments; cannot be diversified away (e.g. 2008 financial crisis, COVID-19)</li>
+<li><strong>Unsystematic risk:</strong> company/industry-specific; CAN be reduced through diversification (e.g. product recall, CEO scandal)</li>
+<li><strong>Risk-averse:</strong> prefers certain lower returns over uncertain higher ones</li>
+<li><strong>Risk-neutral:</strong> decides purely on expected return</li>
+<li><strong>Risk-seeking:</strong> welcomes uncertainty for potential high reward</li>
+</ul></div>
+</div>
+<div class="two-col">
+<div class="info-box"><h4>Types of Financial Markets</h4><ul>
+<li><strong>Stock/Capital market:</strong> buying and selling long-term equity and debt securities</li>
+<li><strong>Money markets:</strong> short-term borrowing/lending (e.g. Treasury bills, overnight loans)</li>
+<li><strong>Forex markets:</strong> buying and selling currencies</li>
+<li><strong>Bond markets:</strong> government and corporate bonds</li>
+<li><strong>Commodities markets:</strong> raw materials (oil, gold, wheat)</li>
+<li><strong>Derivatives market:</strong> contracts based on underlying assets (options, futures)</li>
+<li><strong>Over-the-counter (OTC) market:</strong> direct trading between parties, not via exchange</li>
+<li><strong>Cryptocurrency market:</strong> digital assets (Bitcoin, Ethereum)</li>
+</ul></div>
+<div class="info-box"><h4>Financial Institutions &amp; Hurdle Rate</h4><ul>
+<li><strong>Types of institution:</strong> commercial banks, credit unions, insurance firms, brokerage firms, investment funds, FinTech companies</li>
+<li><strong>Hurdle rate:</strong> the minimum acceptable rate of return on an investment — a project is only accepted if its return exceeds the hurdle rate. If a firm's hurdle rate is 10%, only projects returning ≥10% are approved.</li>
+<li>The hurdle rate is closely linked to IRR — if IRR &gt; hurdle rate, accept; if IRR &lt; hurdle rate, reject.</li>
+</ul></div>
+</div>`,
+questions:[
+{text:"What are the three core financial management decisions?",
+options:["Budgeting, auditing, and compliance controls","Investing, saving, and monitoring cash flows","Planning, controlling, and reviewing performance","Financing, investment, and dividend decisions"],
+correctText:"Financing, investment, and dividend decisions",
+explanation:"Finance is concerned with three core decisions: Financing (how to raise capital), Investment (where to deploy capital to generate returns), and Dividend (how to return profits to shareholders)."},
+{text:"How does debt finance differ fundamentally from equity finance?",
+options:["Debt never needs to be repaid at any point","Debt requires no ongoing payments at maturity","Debt gives investors legal ownership of shares","Debt carries a legal obligation to pay interest"],
+correctText:"Debt carries a legal obligation to pay interest",
+explanation:"Debt finance requires interest payments — a legal obligation that must be paid even in loss-making years. Equity (share capital) carries no such obligation; dividends are paid only if the company chooses to."},
+{text:"Where does interest on a loan appear in the income statement?",
+options:["As an operating expense before gross profit","As a cost of sale deducted from revenue first","As a financing cost deducted after operating profit","As a tax charge in the appropriation account section"],
+correctText:"As a financing cost deducted after operating profit",
+explanation:"Interest on loans is a finance cost — it appears below operating profit in the P&L, not as an operating expense. It arises from financing decisions, not from running the business day-to-day."},
+{text:"A debenture is best described as which of the following?",
+options:["A government-issued savings bond certificate","A type of ordinary company share equity","A short-term bank overdraft credit facility","A long-term unsecured corporate debt instrument"],
+correctText:"A long-term unsecured corporate debt instrument",
+explanation:"A debenture is a long-term debt instrument issued by a company — typically unsecured (not backed by specific assets), paying a fixed interest rate with a set maturity date for repayment."},
+{text:"The primary market in capital markets is used for:",
+options:["Trading existing securities between two investors","Analysing historical share price performance trends","Monitoring the conduct of all publicly listed firms","Issuing new shares and bonds to raise new capital"],
+correctText:"Issuing new shares and bonds to raise new capital",
+explanation:"The primary market handles new issues — when companies sell newly created shares or bonds to raise capital for the first time. The secondary market allows investors to trade existing securities between themselves."},
+{text:"Which type of risk CANNOT be eliminated through diversification?",
+options:["A product recall affecting one specific company","A CEO scandal at one particular listed firm","An industry-specific regulatory change impacting one sector","A market-wide economic recession affecting all investments"],
+correctText:"A market-wide economic recession affecting all investments",
+explanation:"Systematic risk (market risk) affects the entire market and cannot be diversified away. Unsystematic risk (company-specific: recalls, scandals, operational failures) CAN be reduced through holding a diversified portfolio."},
+{text:"Which of the following is a factor in choosing a source of finance?",
+options:["The age of the company's chief executive only","The number of products in the company's range","The current colour scheme of the company branding","The existing financial structure and current debt levels"],
+correctText:"The existing financial structure and current debt levels",
+explanation:"Taking on additional loans can negatively impact balance sheet ratios and financial health. The 9 factors for choosing finance include: cost, use of funds, firm size, financial situation, goals, risk, and available security."},
+{text:"What does IPO stand for in financial markets?",
+options:["Internal Portfolio Offering for existing staff","Investment Purchase Order for new equipment","International Profit Obligation for overseas firms","Initial Public Offering of shares to investors"],
+correctText:"Initial Public Offering of shares to investors",
+explanation:"An IPO (Initial Public Offering) is when a private company sells shares to the public for the first time via a stock exchange. The company uses proceeds raised to fund its growth."},
+{text:"A risk-averse investor would prefer which approach?",
+options:["High-risk assets offering the highest possible gains","Uncertain outcomes for the potential of large rewards","Equal weighting across all available risky assets","Certain lower returns over uncertain higher returns"],
+correctText:"Certain lower returns over uncertain higher returns",
+explanation:"A risk-averse investor prefers certainty over uncertainty. They would accept a lower guaranteed return rather than risk a loss for the chance of a higher but uncertain return (e.g. preferring government bonds over shares)."},
+{text:"Unsystematic risk is best described as which of the following?",
+options:["Risk that affects the entire financial market","Risk caused by major macroeconomic forces only","Risk that cannot be eliminated through diversification","Risk specific to one company or industry sector"],
+correctText:"Risk specific to one company or industry sector",
+explanation:"Unsystematic risk (idiosyncratic/specific risk) is associated with a particular company or industry — e.g. a product recall or management scandal. Unlike systematic risk, it can be reduced or eliminated through diversification."},
+{text:"Which of the following is a money market instrument?",
+options:["A 10-year government bond for infrastructure","An equity stake in a newly listed tech company","A 5-year corporate debenture for expansion","A short-term Treasury bill maturing in weeks"],
+correctText:"A short-term Treasury bill maturing in weeks",
+explanation:"Money markets deal in short-term borrowing and lending — instruments like Treasury bills, overnight loans, and commercial paper that mature in days or months. Capital markets deal in long-term instruments like bonds and shares."},
+{text:"What is the hurdle rate in capital investment decisions?",
+options:["The maximum interest rate a firm will pay lenders","The total dividend payout required by shareholders","The minimum return a project must generate to be approved","The lowest discount rate used in NPV calculations only"],
+correctText:"The minimum return a project must generate to be approved",
+explanation:"The hurdle rate is the minimum acceptable rate of return on an investment. A project is only approved if its expected return (often measured by IRR) exceeds the hurdle rate. If a firm's hurdle rate is 10%, only projects returning ≥10% are pursued."},
+{text:"[CALCULATION] A business takes out a loan of £80 million at an annual interest rate of 4.5%. What is the annual interest cost?",
+options:["Annual interest cost is £2.8 million","Annual interest cost is £4.0 million","Annual interest cost is £3.6 million","Annual interest cost is £5.2 million"],
+correctText:"Annual interest cost is £3.6 million",
+explanation:"Interest = Borrowed Amount × Interest Rate = £80,000,000 × 4.5% = £3,600,000 per year. This is a finance cost on the income statement — it appears below operating profit and must be paid every year regardless of performance."},
+{text:"[CALCULATION] Nova Energy plc floats on the stock exchange, issuing 8,000,000 shares at £22 per share. What are the Gross Proceeds from the IPO?",
+options:["Gross Proceeds are £144,000,000 total","Gross Proceeds are £200,000,000 total","Gross Proceeds are £176,000,000 total","Gross Proceeds are £160,000,000 total"],
+correctText:"Gross Proceeds are £176,000,000 total",
+explanation:"Gross Proceeds = Number of Shares × Issue Price = 8,000,000 × £22 = £176,000,000. This is the total amount raised from investors before underwriting fees and IPO expenses are deducted."},
+{text:"[CALCULATION] Nova Energy plc raises Gross Proceeds of £176,000,000. Underwriting fee = 6%. Other IPO expenses = £1,800,000. What are the Net Proceeds to the firm?",
+options:["Net Proceeds are £163,640,000 total","Net Proceeds are £155,200,000 total","Net Proceeds are £168,000,000 total","Net Proceeds are £174,200,000 total"],
+correctText:"Net Proceeds are £163,640,000 total",
+explanation:"Underwriting Fee = £176,000,000 × 6% = £10,560,000. Net Proceeds = £176,000,000 − £10,560,000 − £1,800,000 = £163,640,000. The company keeps less than the gross amount after paying the investment bank and other costs."},
+{text:"[CALCULATION] A company has 200 million shares in issue and declares a dividend of £0.15 per share. What is the total dividend payment?",
+options:["Total dividend payment is £25,000,000","Total dividend payment is £35,000,000","Total dividend payment is £20,000,000","Total dividend payment is £30,000,000"],
+correctText:"Total dividend payment is £30,000,000",
+explanation:"Total Dividend = Number of Shares × Dividend per Share = 200,000,000 × £0.15 = £30,000,000. Dividends reduce retained earnings. Unlike interest on debt, they are discretionary — the company only pays them if profitable and chooses to."}
+]},
+
+// ══ TOPIC 7 ══════════════════════════════════════════════════════════════════
+{id:'t7',num:7,title:'Capital Budgeting & Investment Appraisal',sub:'Lecture 8',
+content:`
+<div class="key-note">💡 <strong>Capital budgeting:</strong> the decision-making process for evaluating and selecting long-term investment projects. It focuses on <em>cash flows</em> (not accounting profit) to decide which projects to pursue.</div>
+<div class="two-col">
+<div class="info-box"><h4>Payback Period</h4><ul>
+<li>Measures how long to recover the initial investment</li>
+<li>Even cash flows: Investment ÷ Annual Cash Flow</li>
+<li>Uneven cash flows: build a cumulative table</li>
+<li><strong>Limitations:</strong> ignores time value of money; ignores cash flows after payback; ignores total profitability</li>
+</ul>
+<div class="formula">Payback = Investment ÷ Annual Cash Flow</div></div>
+<div class="info-box"><h4>Time Value of Money (TVM)</h4><ul>
+<li>£1 received today is worth more than £1 in the future — because it can be invested now to earn a return</li>
+<li><strong>Present Value (PV):</strong> today's worth of a future sum — PV discount factor is always less than 1</li>
+<li><strong>Future Value (FV):</strong> what a sum today will be worth in the future</li>
+<li><strong>Annuity:</strong> a series of equal payments at regular intervals</li>
+</ul>
+<div class="formula">FV = PV × (1 + r)ⁿ</div>
+<div class="formula">PV = Future Amount × Discount Factor</div></div>
+<div class="info-box" style="margin-bottom:.75rem;"><h4>NPV &amp; IRR Formulas</h4><ul>
+<li style="font-size:.84rem;"><strong>NPV</strong> = Σ (Cash Flow × Discount Factor) − Initial Investment</li>
+<li style="font-size:.84rem;"><strong>NPV &gt; 0 → ACCEPT</strong> &nbsp;|&nbsp; <strong>NPV &lt; 0 → REJECT</strong></li>
+<li style="font-size:.84rem;"><strong>IRR</strong> = the discount rate where NPV = 0 (found from a table of NPVs at different rates)</li>
+<li style="font-size:.84rem;"><strong>IRR &gt; Hurdle Rate → ACCEPT</strong> &nbsp;|&nbsp; <strong>IRR &lt; Hurdle Rate → REJECT</strong></li>
+</ul>
+<div class="formula">NPV = Σ(CF × DF) − Initial Investment</div>
+<div class="formula">IRR: Accept if IRR &gt; Hurdle Rate</div>
+</div>
+</div>
+<div class="two-col">
+<div class="info-box"><h4>Net Present Value (NPV)</h4><ul>
+<li>Discounts all future cash flows to today's value, then deducts the initial investment</li>
+<li><strong>NPV positive → ACCEPT the project (creates value)</strong></li>
+<li><strong>NPV negative → REJECT the project (destroys value)</strong></li>
+<li>NPV zero → project breaks even (may still be considered for strategic reasons)</li>
+<li><strong>Limitations:</strong> relies on cash flow estimates; discount rate is an assumption; ignores qualitative/strategic factors</li>
+</ul></div>
+<div class="info-box"><h4>Internal Rate of Return (IRR)</h4><ul>
+<li>The discount rate at which NPV = 0 (the project's breakeven interest rate)</li>
+<li><strong>Accept if IRR &gt; cost of capital / hurdle rate</strong></li>
+<li><strong>Reject if IRR &lt; cost of capital / hurdle rate</strong></li>
+<li>Calculated by testing NPV at two different discount rates, then identifying where NPV = 0</li>
+<li>Shows how much the discount rate could rise before the project stops being worthwhile</li>
+<li><strong>Hurdle rate:</strong> the minimum acceptable return — projects must exceed this to be approved</li>
+</ul></div>
+</div>`,
+questions:[
+{text:"Capital budgeting is best described as which of the following?",
+options:["Preparing the company's annual operational budget","Managing working capital and short-term cash needs","Setting pricing strategies for new product launches","Evaluating and selecting major long-term investments"],
+correctText:"Evaluating and selecting major long-term investments",
+explanation:"Capital budgeting is the process of evaluating potential major investments — new equipment, factories, infrastructure — to determine which projects are worth pursuing given limited capital available."},
+{text:"The payback period calculates which aspect of an investment?",
+options:["The total profit generated over the entire project life","The present value of all future cash flows discounted","The internal rate of return on the capital invested","The time required to recover the initial capital outlay"],
+correctText:"The time required to recover the initial capital outlay",
+explanation:"The payback period measures how long it takes for cumulative cash inflows to equal the initial investment. Example: £12,000 investment with £4,000 per year = 3-year payback period."},
+{text:"Which is a key limitation of the payback period method?",
+options:["It is far too mathematically complex to calculate","It gives excessive weight to cash flows after payback","It always produces the incorrect investment decision","It ignores the time value of money completely"],
+correctText:"It ignores the time value of money completely",
+explanation:"The payback period ignores the time value of money (£1 today is worth more than £1 in 3 years). It also ignores all cash flows that occur after the payback point — which may be substantial."},
+{text:"According to the NPV decision rule, a project should be accepted when:",
+options:["NPV is at its lowest possible calculated value","NPV equals zero precisely at the end of the project","NPV is negative but the IRR appears to be positive","NPV is positive after all cash flows are discounted"],
+correctText:"NPV is positive after all cash flows are discounted",
+explanation:"NPV Decision Rule: positive NPV → accept (the project creates value above the cost of capital). Negative NPV → reject (the project destroys value). This is described as the clearest investment decision rule."},
+{text:"The Time Value of Money principle states that:",
+options:["All future cash flows hold equal value to today's","Inflation always makes money more valuable over time","Discount rates act to increase the value of all assets","Money received today is worth more than the same amount in future"],
+correctText:"Money received today is worth more than the same amount in future",
+explanation:"TVM means £1 today is worth more than £1 in the future — because money received today can be invested immediately to earn a return. This is why future cash flows must be discounted back to present value."},
+{text:"IRR (Internal Rate of Return) is the discount rate at which:",
+options:["The project generates its maximum possible profit","The payback period is exactly equal to one year","The project's NPV equals zero — the breakeven rate","The project's cash flows first become consistently positive"],
+correctText:"The project's NPV equals zero — the breakeven rate",
+explanation:"IRR is the discount rate that makes the NPV of a project equal to zero — the point at which the project breaks even. If the IRR exceeds the cost of capital, the project is expected to be profitable."},
+{text:"The Future Value formula is correctly written as:",
+options:["PV multiplied by the discount factor from tables","PV divided by the total number of investment years","PV multiplied by one minus the interest rate to power n","PV multiplied by one plus the interest rate to power n"],
+correctText:"PV multiplied by one plus the interest rate to power n",
+explanation:"FV = PV × (1 + r)ⁿ, where r = interest rate and n = number of years. Example: £1,000 at 10% for 5 years: FV = £1,000 × (1.10)⁵ = £1,610.51."},
+{text:"An annuity in finance is best described as which of the following?",
+options:["A one-off payment of a single large lump sum","A bond that pays interest only at final maturity","An investment with random and unpredictable payments","A series of equal payments at regular time intervals"],
+correctText:"A series of equal payments at regular time intervals",
+explanation:"An annuity provides a series of equal payments at regular intervals (e.g. monthly pension payments, regular loan repayments). The present value of an annuity discount factor is generally greater than 1."},
+{text:"A positive NPV on an investment project indicates which outcome?",
+options:["The project will simply break even at the end","The project has the shortest possible payback period","The project generates no financial return at maturity","The project is expected to create value above the cost of capital"],
+correctText:"The project is expected to create value above the cost of capital",
+explanation:"A positive NPV means the present value of future cash inflows exceeds the initial investment — the project generates a surplus above the cost of financing it. This creates wealth for shareholders."},
+{text:"Which statement correctly describes capital budgeting?",
+options:["It analyses short-term liquidity using current ratios","It focuses on accounting profit to rank all projects","It focuses on cash flows not accounting profit figures","It uses the gearing ratio to choose between projects"],
+correctText:"It focuses on cash flows not accounting profit figures",
+explanation:"Capital budgeting focuses on cash flows — not accounting profit — because cash flows show the actual money available. The timing of cash flows also matters due to the time value of money."},
+{text:"[CALCULATION] A machine costs £24,000 to purchase. It generates annual cash inflows of £8,000. What is the payback period?",
+options:["Payback period is two years exactly","Payback period is five years exactly","Payback period is four years exactly","Payback period is three years exactly"],
+correctText:"Payback period is three years exactly",
+explanation:"Payback = Initial Investment ÷ Annual Cash Flow = £24,000 ÷ £8,000 = 3 years. Year 1: £8,000; Year 2: £16,000; Year 3: £24,000 — fully recovered. This is the even cash flow payback method."},
+{text:"[CALCULATION] A project costs £20,000. Cash flows: Year 1 = £5,000, Year 2 = £8,000, Year 3 = £9,000, Year 4 = £6,000. When is the investment fully recovered?",
+options:["Fully recovered at end of Year 1","Fully recovered at end of Year 2","Fully recovered at end of Year 4","Fully recovered at end of Year 3"],
+correctText:"Fully recovered at end of Year 3",
+explanation:"Cumulative cash flows: Year 1 = £5,000; Year 2 = £13,000; Year 3 = £22,000. The £20,000 investment is fully recovered during Year 3 (cumulative passes £20,000). Build the cumulative table for all uneven cash flow payback questions."},
+{text:"[CALCULATION] £2,500 is invested in a savings account at 8% interest per year for 4 years. What is the Future Value? (Use: 1.08⁴ = 1.3605)",
+options:["Future Value is approximately £3,150 total","Future Value is approximately £3,600 total","Future Value is approximately £2,900 total","Future Value is approximately £3,401 total"],
+correctText:"Future Value is approximately £3,401 total",
+explanation:"FV = PV × (1 + r)ⁿ = £2,500 × (1.08)⁴ = £2,500 × 1.3605 = £3,401.25 ≈ £3,401. The extra £901 is compound interest earned over 4 years. This illustrates why investing money today is better than leaving it idle."},
+{text:"[CALCULATION — NPV] A project costs £8,000. Discount rate = 10%. Cash flows: Year 1 = £3,000 (DF 0.909), Year 2 = £3,500 (DF 0.826), Year 3 = £4,000 (DF 0.751). What is the NPV and decision?",
+options:["NPV is minus £380 so reject the project","NPV is plus £1,420 so accept the project","NPV is plus £622 so accept the project","NPV is minus £290 so reject the project"],
+correctText:"NPV is plus £622 so accept the project",
+explanation:"Step 1 — Discount each cash flow: Y1 = £3,000 × 0.909 = £2,727. Y2 = £3,500 × 0.826 = £2,891. Y3 = £4,000 × 0.751 = £3,004. Step 2 — Total PV = £2,727 + £2,891 + £3,004 = £8,622. Step 3 — NPV = £8,622 − £8,000 = +£622. Positive NPV → ACCEPT. The project generates more than the cost of capital."},
+{text:"[CALCULATION] A firm expects to receive £6,000,000 in 4 years. The discount rate is 10%. The PV discount factor for 4 years at 10% is 0.683. What is the Present Value today?",
+options:["Present Value is approximately £4.60 million","Present Value is approximately £5.10 million","Present Value is approximately £4.10 million","Present Value is approximately £3.82 million"],
+correctText:"Present Value is approximately £4.10 million",
+explanation:"PV = Future Amount × Discount Factor = £6,000,000 × 0.683 = £4,098,000 ≈ £4.10 million. The £6m in 4 years is worth only £4.10m today. This tells an investor whether waiting for that future payment is worth more or less than an alternative investment today."},
+{text:"[CALCULATION — IRR] A project costs £15,000. NPV at 8% = +£420, NPV at 9% = +£50, NPV at 10% = −£310. What is the IRR and what is the decision if the hurdle rate is 9.5%?",
+options:["IRR is 8%; accept since it beats the hurdle rate","IRR is 10%; reject since NPV turns negative there","IRR is 9%; reject since IRR falls below the hurdle rate","IRR is 9%; accept since NPV is still positive at 9%"],
+correctText:"IRR is 9%; reject since IRR falls below the hurdle rate",
+explanation:"Step 1 — Find IRR: it is the rate where NPV = 0. At 9%, NPV = +£50 (closest to zero of the three rates), so IRR ≈ 9%. Step 2 — Apply decision rule: Hurdle rate = 9.5%. Since IRR (9%) < hurdle rate (9.5%), REJECT the project. The project does not generate enough return to cover the firm's minimum required rate."}
+]},
+
+// ══ TOPIC 8 ══════════════════════════════════════════════════════════════════
+{id:'t8',num:8,title:'Credibility & Relevance of Financial Data',sub:'Lecture 9',
+content:`
+<div class="key-note">💡 "Every major financial crisis begins with data that looked credible — until it wasn't." Three themes: <strong>Theme 1</strong> — Disclosure without transparency | <strong>Theme 2</strong> — Audited but still false | <strong>Theme 3</strong> — Forward-looking optimism bias</div>
+<div class="two-col">
+<div class="case-box"><strong>Enron (USA, 2001) — Theme 1: Disclosure without Transparency</strong><br>
+Used <strong>Special Purpose Entities (SPEs)</strong> to move large debt off the balance sheet. Information was technically disclosed but in complex, unintelligible language. Audited by Arthur Andersen (conflict of interest: significant consultancy fees). Collapse wiped out billions in shareholder value and pensions.<br>
+<strong>SOX Reforms (2002):</strong> audit independence; Section 404 (internal controls); CEO/CFO must personally certify statements (Sections 302 &amp; 906); PCAOB established to oversee auditors.</div>
+<div class="case-box"><strong>Wirecard (Germany, 2020) — Theme 2: Audited but Still False</strong><br>
+<strong>€1.9 billion in reported cash did not exist.</strong> EY audited accounts for over a decade; auditors relied on forged bank confirmation letters. BaFin (German regulator) pursued whistleblowers instead of investigating. Included in the DAX 30 index despite unresolved concerns.<br>
+<strong>FISG Reforms:</strong> mandatory audit rotation; BaFin empowered with direct investigation authority; supervisory coordination improved; FREP abolished.</div>
+</div>
+<div class="two-col">
+<div class="case-box"><strong>Carillion (UK, 2018) — Theme 3: Optimism Bias</strong><br>
+Optimistic contract valuations and delayed recognition of losses. Continued paying dividends as cash position deteriorated. Risk disclosures buried in dense footnotes. Collapsed with <strong>£7 billion in liabilities</strong> disrupting UK public services.<br>
+<strong>Reforms:</strong> Brydon Review (2019), CMA audit market study, proposal for ARGA to replace the Financial Reporting Council (FRC).</div>
+<div class="info-box"><h4>Credibility Indicators vs Red Flags</h4><ul>
+<li>✅ Audited statements (Big 4 firm, GAAP/IFRS) — most credible</li>
+<li>✅ Regulatory filings (SEC, Companies House) — highly credible</li>
+<li>✅ Disclosed methodologies with detail — credible</li>
+<li>✅ Revenue breakdowns by geography and segment — credible</li>
+<li>🚩 'Miscellaneous expenses' without breakdown — prevents cost analysis</li>
+<li>🚩 Projections with no historical context or assumptions</li>
+<li>🚩 Inconsistent ratios across the same report</li>
+<li>🚩 Very large unsupported revenue claims</li>
+<li>⚠️ Audit = reasonable assurance, NOT absolute proof</li>
+<li>⚠️ Forward-looking disclosures require most scepticism — least credible</li>
+<li>⚠️ <strong>Credibility ranking (most → least):</strong> Audited statements → SEC filings → Disclosed methodologies → Future projections</li>
+<li>⚠️ <strong>Going concern:</strong> an auditor's assessment that the business can continue operating for the foreseeable future — Carillion's auditors failed to challenge this assumption despite deteriorating cash flows</li>
+<li>⚠️ <strong>GAAP:</strong> Generally Accepted Accounting Principles — standardised rules for financial reporting in the US (UK uses IFRS)</li>
+</ul></div>
+</div>`,
+questions:[
+{text:"Enron concealed billions in debt using which financial mechanism?",
+options:["False revenue entries in the income statement","Illegal cash payments made to their own auditors","Forged bank letters submitted to regulators directly","Special Purpose Entities placed off the balance sheet"],
+correctText:"Special Purpose Entities placed off the balance sheet",
+explanation:"Enron used Special Purpose Entities (SPEs) — legally separate partnerships — to move large amounts of debt off its balance sheet. The information was disclosed but in language too complex to understand."},
+{text:"The Sarbanes-Oxley Act (SOX) was introduced in direct response to:",
+options:["The Wirecard accounting scandal in Germany 2020","The Carillion construction collapse in the UK 2018","The global financial crisis that began in late 2008","The Enron corporate scandal in the United States 2001"],
+correctText:"The Enron corporate scandal in the United States 2001",
+explanation:"SOX was introduced in 2002 directly in response to the Enron and other US corporate scandals. It reformed audit independence, established the PCAOB, and required CEO/CFO personal certification of accounts."},
+{text:"How much cash did Wirecard report that actually did not exist?",
+options:["€500 million hidden in Singapore bank accounts","€3.2 billion in unverified German corporate assets","€1.9 billion that simply did not exist anywhere","€750 million moved offshore to avoid detection"],
+correctText:"€1.9 billion that simply did not exist anywhere",
+explanation:"In 2020 it was revealed that €1.9 billion in cash reported on Wirecard's balance sheet did not exist. EY had audited the accounts for over a decade and relied on bank confirmations later found to be forged."},
+{text:"How much in liabilities did Carillion leave when it collapsed in 2018?",
+options:["£2.5 billion in undisclosed pension deficits only","£10 billion across its entire project portfolio","£3.5 billion in misclassified bank borrowings","£7 billion in total outstanding liabilities"],
+correctText:"£7 billion in total outstanding liabilities",
+explanation:"Carillion's January 2018 collapse left £7 billion in liabilities, disrupting public services across the UK. Its financial statements had presented an overly optimistic picture through delayed loss recognition."},
+{text:"What does an external audit guarantee about a company's accounts?",
+options:["Absolute proof that all figures are fully accurate","A complete guarantee that no fraud has occurred","Complete certainty about the company's future performance","Reasonable assurance that accounts are free from material misstatement"],
+correctText:"Reasonable assurance that accounts are free from material misstatement",
+explanation:"An audit provides reasonable assurance — not absolute proof — that financial statements are free from material misstatement. Wirecard demonstrated that even multi-year audited statements can be fundamentally false."},
+{text:"Which type of financial disclosure requires the greatest scepticism?",
+options:["Audited historical profit and loss statements","Regulatory filings submitted to the SEC directly","Management-certified balance sheet totals only","Forward-looking revenue projections and future forecasts"],
+correctText:"Forward-looking revenue projections and future forecasts",
+explanation:"Forward-looking disclosures (future projections, forecasts) require the most scepticism — they are inherently uncertain, based on unverified assumptions, and not subject to the same historical audit scrutiny."},
+{text:"Reporting expenses as 'Miscellaneous' without a breakdown is considered:",
+options:["Standard accepted accounting presentation practice","Excellent transparency shown in financial reporting","A widely approved categorisation by major auditors","A red flag preventing meaningful cost structure analysis"],
+correctText:"A red flag preventing meaningful cost structure analysis",
+explanation:"Labelling expenses 'miscellaneous' without detail prevents analysts from understanding the cost structure of the business. It is a recognised red flag indicating poor governance or deliberate obscurity."},
+{text:"The Brydon Review (2019) and the ARGA proposal arose from which UK collapse?",
+options:["The Wirecard accounting scandal in Germany 2020","The Enron scandal in the United States in 2001","The global financial crisis in 2008 worldwide","The Carillion construction company collapse in 2018"],
+correctText:"The Carillion construction company collapse in 2018",
+explanation:"Carillion's 2018 collapse led to the Brydon Review (2019), the CMA audit market study, and the proposal to create ARGA (Audit, Reporting and Governance Authority) to replace the Financial Reporting Council."},
+{text:"What makes financial data genuinely credible according to the lecture?",
+options:["Data published in any formal company document","Data prepared by a recognised large accounting firm","Data written in complex technical professional language","Data that can be trusted, understood, and independently verified"],
+correctText:"Data that can be trusted, understood, and independently verified",
+explanation:"As the lecture states: 'Credibility is not about how much information is disclosed, but about whether that information can be trusted, understood, and independently verified.' Volume of disclosure ≠ transparency."},
+{text:"What did SOX Section 404 specifically require companies to do?",
+options:["CEOs and CFOs to personally certify all accounts","Prohibition of consultancy services by audit firms","Establishment of the PCAOB oversight authority body","Report on the effectiveness of internal controls over financial reporting"],
+correctText:"Report on the effectiveness of internal controls over financial reporting",
+explanation:"SOX Section 404 requires management and external auditors to report on the effectiveness of the company's internal controls over financial reporting — a direct response to Enron's weak internal governance and oversight."},
+{text:"What does 'going concern' mean in auditing and why was it relevant to Carillion?",
+options:["A legal requirement to publish quarterly profit forecasts","An audit test to check all revenue figures are accurate","An accounting standard requiring full asset revaluation","An auditor's view that a business can keep operating ahead"],
+correctText:"An auditor's view that a business can keep operating ahead",
+explanation:"Going concern is an auditor's assessment that the business will continue operating for the foreseeable future. Carillion's auditors failed to challenge this assumption despite deteriorating cash flows — a key failure highlighted in post-collapse reviews."},
+{text:"Rank these financial disclosures from MOST credible to LEAST credible:",
+options:["Projections, methodology, regulatory filings, audited accounts","Audited accounts, regulatory filings, methodology, projections","Methodology, audited accounts, projections, regulatory filings","Regulatory filings, projections, methodology, audited accounts"],
+correctText:"Audited accounts, regulatory filings, methodology, projections",
+explanation:"Credibility ranking (most → least): (1) Audited financial statements; (2) Regulatory filings (SEC/Companies House); (3) Disclosed methodologies; (4) Future revenue projections. Projections are based on unverified assumptions and require the greatest scepticism."},
+{text:"What does GAAP stand for in financial reporting?",
+options:["Government Auditing and Accounting Principles rules","Generally Accepted Accounting Principles standard","Global Assurance and Audit Procedures framework","Governance Accountability and Audit Protocol guidelines"],
+correctText:"Generally Accepted Accounting Principles standard",
+explanation:"GAAP (Generally Accepted Accounting Principles) is the standardised accounting framework used mainly in the US. The UK and Europe use IFRS (International Financial Reporting Standards). Tesla's 2022 accounts were audited by PwC in accordance with GAAP."}
+]},
+
+// ══ TOPIC 9 ══════════════════════════════════════════════════════════════════
+{id:'t9',num:9,title:'Legal Aspects of Financial Reporting',sub:'Lecture 10',
+content:`
+<div class="key-note">💡 Financial reporting regulation is the legal response to a structural economic problem. Three models explain why fraud happens and where the system fails: <strong>Agency Theory</strong> (Jensen &amp; Meckling, 1976) | <strong>Fraud Triangle</strong> (Cressey, 1953) | <strong>Accountability Chain</strong></div>
+<div class="two-col">
+<div class="info-box"><h4>UK Regulatory Framework</h4><ul>
+<li><strong>Companies Act 2006:</strong> directors must personally prepare and sign accounts giving a <em>true and fair view</em> — if false, directors are personally liable (fines, disqualification, criminal prosecution)</li>
+<li><strong>Financial Reporting Council (FRC):</strong> independent regulator setting accounting and auditing standards; investigates audit failures (e.g. investigated Grant Thornton after Patisserie Valerie)</li>
+<li><strong>Financial Conduct Authority (FCA):</strong> regulates listed companies; enforces disclosure rules; can fine companies or suspend trading in shares</li>
+<li><strong>UK GAAP (FRS 102):</strong> for private companies (e.g. family-owned retailers, law firms)</li>
+<li><strong>IFRS:</strong> mandatory for companies listed on a stock exchange (e.g. M&amp;S, Lloyds, Rolls-Royce)</li>
+<li><strong>True and fair view:</strong> accounts must reflect economic reality — not just technically comply with rules</li>
+</ul></div>
+<div class="info-box"><h4>The Four Audit Opinions</h4><ul>
+<li>🟢 <strong>Unqualified (Clean):</strong> accounts give a true and fair view — no material issues. Green light for analysis.</li>
+<li>🟡 <strong>Qualified:</strong> mostly fine but one specific concern in one area (not pervasive) — e.g. auditor denied access to verify a warehouse's stock</li>
+<li>🔴 <strong>Adverse:</strong> accounts do NOT give a true and fair view — material and pervasive misstatements. Do not rely on these accounts.</li>
+<li>⬛ <strong>Disclaimer of Opinion:</strong> auditor could not obtain enough evidence to reach any conclusion — something is seriously wrong with how the company operates</li>
+</ul></div>
+</div>
+<div class="two-col">
+<div class="info-box"><h4>Misconduct Spectrum &amp; PIDA 1998</h4><ul>
+<li>🟢 <strong>Creative Accounting:</strong> technically legal — using permitted choices to present results favourably (e.g. choosing a longer depreciation period = lower costs, higher profit)</li>
+<li>🟡 <strong>Earnings Management:</strong> grey zone — deliberately manipulating timing or presentation to hit targets (e.g. delaying invoices to make next year's targets easier)</li>
+<li>🔴 <strong>Financial Fraud:</strong> criminal offence — intentional misrepresentation under <strong>Fraud Act 2006</strong> (up to <strong>10 years imprisonment</strong>)</li>
+<li><strong>PIDA 1998 (Public Interest Disclosure Act):</strong> protects employees, agency workers, contractors, and trainees who disclose wrongdoing. Protected from: dismissal, demotion, harassment, denial of promotion. No upper cap on tribunal compensation.</li>
+<li>⚠️ PIDA only works if workers feel safe enough to use it — at Patisserie Valerie, <em>no one blew the whistle</em>. The fraud was discovered by accident.</li>
+</ul></div>
+<div class="info-box"><h4>Agency Theory — Jensen &amp; Meckling (1976)</h4><ul>
+<li><strong>Principals:</strong> shareholders — own the company but don't run it; rely on directors for accurate information</li>
+<li><strong>Agents:</strong> directors/managers — appointed by shareholders; may have personal incentives (bonuses, reputation) that conflict with shareholders' interests</li>
+<li><strong>Information asymmetry:</strong> directors control financial information, creating opportunity to misreport</li>
+<li><strong>Regulatory responses to agency problem:</strong></li>
+<li>Mandatory financial reporting (Companies Act 2006)</li>
+<li>True and fair view requirement</li>
+<li>Statutory audit (independent verification for principals)</li>
+<li>FRC/FCA oversight (external enforcement)</li>
+</ul></div>
+</div>
+<div class="two-col">
+<div class="info-box"><h4>The Fraud Triangle — Cressey (1953)</h4><ul>
+<li>Fraud requires <strong>all three</strong> conditions to be present simultaneously</li>
+<li>🔴 <strong>Pressure:</strong> a financial or personal problem the individual cannot share openly (e.g. personal debt, fear of job loss, pressure to meet targets)</li>
+<li>🔴 <strong>Opportunity:</strong> a perceived ability to commit fraud without detection (e.g. sole control over financial records, poor oversight, weak internal controls)</li>
+<li>🔴 <strong>Rationalisation:</strong> internal justification that makes fraud feel acceptable (e.g. "I'll pay it back", "the company owes me", "it's only temporary")</li>
+<li>💡 If you remove or reduce <em>any one</em> element, the risk of fraud significantly reduces</li>
+</ul></div>
+<div class="info-box"><h4>The Accountability Chain (5 Links)</h4><ul>
+<li><strong>1. Legal Duty:</strong> directors must prepare true and fair accounts (Companies Act 2006)</li>
+<li><strong>2. Preparation:</strong> accounts prepared under UK GAAP or IFRS</li>
+<li><strong>3. Audit:</strong> independent auditors verify and issue an opinion</li>
+<li><strong>4. Disclosure:</strong> accounts filed at Companies House, published to shareholders and markets</li>
+<li><strong>5. Consequences:</strong> FRC/FCA/courts enforce compliance; penalties for breach</li>
+<li>⚠️ <strong>Backstop — Whistleblowing (PIDA 1998):</strong> operates outside the chain; exposes failures at any link</li>
+</ul></div>
+</div>
+<div class="case-box"><strong>📍 Case Study: Patisserie Valerie (2018)</strong><br>
+Popular UK café chain on AIM stock market (206 cafés at peak). In October 2018 a routine bank check revealed a <strong>£94 million hole</strong> in the accounts. Finance Director <strong>Christopher Marsh</strong> had been falsifying bank statements for years. Company entered administration — nearly 900 jobs lost. Criminal charges under Fraud Act 2006. <strong>Grant Thornton</strong> (auditors) issued unqualified opinions for years while accepting management representations without verifying bank balances independently — FRC investigation followed.<br><br>
+<strong>Agency Theory:</strong> Principals = shareholders &amp; AIM investors. Agent = Marsh, motivated by salary/bonus/reputation. <strong>Fraud Triangle:</strong> Pressure (hide deteriorating performance) + Opportunity (sole control over reconciliations, auditors too trusting) + Rationalisation (believed fraud was temporary). <strong>Accountability Chain:</strong> Links 1 (Legal Duty), 2 (Preparation), and 3 (Audit) all broke simultaneously.</div>`,
+questions:[
+{text:"In Agency Theory (Jensen & Meckling, 1976), who are the 'principals' in a company?",
+options:["Auditors who verify the annual accounts each year","Directors who are appointed to run the business","Shareholders who own but don't manage the company","Regulators who enforce the reporting standards"],
+correctText:"Shareholders who own but don't manage the company",
+explanation:"In Agency Theory, principals are the shareholders — they own the company but do not run it day-to-day. They must rely on agents (directors) to report honestly, creating information asymmetry and the risk of misreporting."},
+{text:"What does 'information asymmetry' mean in the context of Agency Theory?",
+options:["Shareholders publish more data than directors need","Auditors receive less information than the FRC requires","Directors hold financial information shareholders cannot verify","Regulators share more data with companies than with investors"],
+correctText:"Directors hold financial information shareholders cannot verify",
+explanation:"Information asymmetry means directors control the financial information and shareholders cannot independently verify it. This creates the opportunity for agents to misreport in their own interests — the core agency problem that regulation addresses."},
+{text:"Agency Theory was developed by which academics and in which year?",
+options:["Cressey in 1953 studying financial fraud patterns","Porter and Meckling in 1976 in strategic analysis","Jensen and Meckling in 1976 studying firm behaviour","Smith and Friedman in 1970 studying market agency"],
+correctText:"Jensen and Meckling in 1976 studying firm behaviour",
+explanation:"Agency Theory was developed by Jensen and Meckling (1976) in their paper 'Theory of the firm: Managerial behavior, agency costs and ownership structure', Journal of Financial Economics."},
+{text:"Which of the following is a direct regulatory response to information asymmetry?",
+options:["Directors choosing which accounting standard to follow","Shareholders setting their own internal audit procedures","Companies selecting how frequently to publish accounts","The statutory audit requirement for independent verification"],
+correctText:"The statutory audit requirement for independent verification",
+explanation:"The statutory audit is a direct regulatory response to information asymmetry — it provides principals (shareholders) with independent verification of accounts prepared by agents (directors), since shareholders cannot verify the accounts themselves."},
+{text:"What does the Fraud Triangle (Cressey, 1953) state about when fraud occurs?",
+options:["Fraud only happens when a company has weak leadership","Fraud happens when Pressure and Opportunity are present","Fraud requires Pressure, Opportunity, and Rationalisation","Fraud only occurs in large publicly listed organisations"],
+correctText:"Fraud requires Pressure, Opportunity, and Rationalisation",
+explanation:"Cressey's Fraud Triangle states that fraud requires all three conditions simultaneously: Pressure (a problem the individual cannot openly share), Opportunity (perceived ability to act without detection), and Rationalisation (an internal justification). Remove any one and the risk drops significantly."},
+{text:"In the Fraud Triangle, 'Rationalisation' best describes which of the following?",
+options:["The fraudster's financial incentive to steal money","The weak controls that allow the fraud to go undetected","The personal pressure driving the fraudster to act now","An internal justification that makes the fraud feel acceptable"],
+correctText:"An internal justification that makes the fraud feel acceptable",
+explanation:"Rationalisation is the internal story the fraudster tells themselves to make the fraud feel acceptable or temporary — e.g. 'I'll pay it back', 'the company owes me this', 'it's only temporary'. Without rationalisation, most people would not act even under pressure with opportunity."},
+{text:"At Patisserie Valerie, which element of the Fraud Triangle was most clearly enabled by Grant Thornton's failure?",
+options:["Rationalisation — auditors encouraged false beliefs","Pressure — auditors created targets for the finance director","Rationalisation — auditors accepted management narratives","Opportunity — auditors accepted representations without verifying"],
+correctText:"Opportunity — auditors accepted representations without verifying",
+explanation:"Grant Thornton accepted management representations without independently verifying bank balances. This created and sustained Opportunity — the finance director had sole control over reconciliations and was not independently checked for years."},
+{text:"The Accountability Chain in financial reporting has how many formal links?",
+options:["Three links: duty, audit, and consequences only","Seven links including board approval and shareholder vote","Four links: preparation, audit, disclosure, and penalties","Five links: legal duty, preparation, audit, disclosure, consequences"],
+correctText:"Five links: legal duty, preparation, audit, disclosure, consequences",
+explanation:"The Accountability Chain has five links: (1) Legal Duty — directors must prepare true and fair accounts; (2) Preparation — under GAAP/IFRS; (3) Audit — independent verification; (4) Disclosure — filed and published; (5) Consequences — FRC/FCA enforcement. PIDA 1998 acts as an external backstop."},
+{text:"Under the misconduct spectrum, financial fraud differs from earnings management because:",
+options:["Fraud uses accounting standards; earnings management does not","Both are criminal but fraud carries longer prison sentences","Earnings management is always detected; fraud is always hidden","Fraud is a criminal offence; earnings management sits in a grey zone"],
+correctText:"Fraud is a criminal offence; earnings management sits in a grey zone",
+explanation:"The misconduct spectrum runs: creative accounting (legal) → earnings management (grey zone, may be within rules) → financial fraud (criminal offence under Fraud Act 2006, up to 10 years imprisonment). Intentional misrepresentation is what crosses the line into fraud."},
+{text:"What does the Public Interest Disclosure Act (PIDA) 1998 protect workers from?",
+options:["Being asked to prepare accounts under IFRS standards","Being required to attend external audit meetings only","Being prosecuted for disclosing information to regulators","Dismissal or detriment for disclosing wrongdoing publicly"],
+correctText:"Dismissal or detriment for disclosing wrongdoing publicly",
+explanation:"PIDA 1998 protects employees, agency workers, contractors, and trainees from dismissal, demotion, harassment, or denial of promotion if they disclose wrongdoing in the public interest. There is no upper cap on tribunal compensation. It covers financial fraud, safety issues, and legal breaches."},
+{text:"An auditor issues an 'Adverse' opinion. What does this mean for a financial analyst?",
+options:["The accounts have one specific area of concern to investigate","The auditor lacked enough evidence to reach any conclusion","The accounts are broadly reliable with minor uncertainties only","The accounts do not give a true and fair view — do not rely on them"],
+correctText:"The accounts do not give a true and fair view — do not rely on them",
+explanation:"An adverse opinion means the accounts contain material and pervasive misstatements — they do NOT give a true and fair view. An analyst should treat these accounts with extreme caution and not rely on them for investment or lending decisions."},
+{text:"What is the key difference between UK GAAP (FRS 102) and IFRS in UK financial reporting?",
+options:["UK GAAP is used by all UK companies; IFRS is for overseas firms","IFRS is optional for listed companies; UK GAAP is mandatory","UK GAAP applies to private companies; IFRS is mandatory for listed ones","Both frameworks are interchangeable and companies choose freely"],
+correctText:"UK GAAP applies to private companies; IFRS is mandatory for listed ones",
+explanation:"UK GAAP (FRS 102) applies to private companies. IFRS is mandatory for companies listed on a stock exchange (e.g. M&S, Lloyds, Rolls-Royce). Both carry legal weight — non-compliance is a breach of legal obligations under the Companies Act 2006."},
+{text:"In the Patisserie Valerie case, how large was the hole discovered in the accounts?",
+options:["A £40 million shortfall in pension obligations","A £94 million hole revealed by a routine bank check","A £7 billion liability hidden in off-balance sheet vehicles","A £1.9 billion cash balance that did not exist anywhere"],
+correctText:"A £94 million hole revealed by a routine bank check",
+explanation:"In October 2018, a routine bank check at Patisserie Valerie revealed a £94 million hole in the company's accounts. Finance Director Christopher Marsh had been falsifying bank statements for years. The company entered administration and nearly 900 jobs were lost."},
+{text:"Creative accounting is best described as which of the following?",
+options:["Deliberately misrepresenting accounts to deceive investors","Intentionally delaying invoices to manipulate reported profit","Using permitted accounting choices to present results favourably","Forging bank statements to conceal losses from regulators"],
+correctText:"Using permitted accounting choices to present results favourably",
+explanation:"Creative accounting is technically legal — it involves using legitimate choices within accounting standards to present results more favourably. Example: choosing to depreciate equipment over 10 years rather than 5 years (both permitted) reduces annual costs and increases reported profit."},
+{text:"Which three links of the Accountability Chain broke simultaneously in the Patisserie Valerie case?",
+options:["Preparation, Disclosure, and Consequences all failed together","Legal Duty, Disclosure, and Consequences all failed together","Legal Duty, Preparation, and Audit all broke simultaneously","Audit, Disclosure, and Consequences all failed simultaneously"],
+correctText:"Legal Duty, Preparation, and Audit all broke simultaneously",
+explanation:"At Patisserie Valerie: Link 1 (Legal Duty) broke — directors approved false accounts. Link 2 (Preparation) broke — accounts used falsified bank statements. Link 3 (Audit) broke — Grant Thornton issued unqualified opinions without verifying bank balances. Disclosure (Link 4) technically occurred but the filings were materially false."}
+]}
+
+]; // end TOPICS
+
+// ─── BUILD NAV ──────────────────────────────────────────────────────────────
+function buildNav(){
+  const nav=document.getElementById('topicNav');
+  TOPICS.forEach(t=>{
+    const a=document.createElement('a');
+    a.className='nav-a'; a.href='#'+t.id;
+    a.textContent=t.num+'. '+t.title.split('&')[0].trim().split('/')[0].trim();
+    nav.appendChild(a);
+  });
+  const m=document.createElement('a');
+  m.className='nav-a mock'; m.href='#mockSection';
+  m.textContent='🎓 Mock Exam (28 Qs)';
+  nav.appendChild(m);
+}
+
+// ─── BUILD TOPICS ────────────────────────────────────────────────────────────
+function buildTopics(){
+  const main=document.getElementById('mainContent');
+  TOPICS.forEach(t=>{
+    const sec=document.createElement('section');
+    sec.className='topic-section'; sec.id=t.id;
+    sec.innerHTML=`
+      <div class="topic-head">
+        <div class="t-num">${t.num}</div>
+        <div><h2>${t.title}</h2><span>${t.sub}</span></div>
+      </div>
+      <div class="topic-body">${t.content}</div>
+      <button class="quiz-toggle" id="qt_${t.id}" onclick="toggleQuiz('${t.id}')">
+        🎯 Test Yourself — 5 Questions &nbsp;<span class="arr">▼</span>
+      </button>
+      <div class="quiz-area" id="qa_${t.id}"></div>`;
+    main.appendChild(sec);
+  });
+}
+
+// ─── QUIZ LOGIC ──────────────────────────────────────────────────────────────
+const quizState={};
+
+function toggleQuiz(tid){
+  const area=document.getElementById('qa_'+tid);
+  const btn=document.getElementById('qt_'+tid);
+  const isOpen=area.classList.contains('visible');
+  if(isOpen){
+    area.classList.remove('visible');
+    btn.classList.remove('open');
+    btn.innerHTML='🎯 Test Yourself — 5 Questions &nbsp;<span class="arr">▼</span>';
+  } else {
+    area.classList.add('visible');
+    btn.classList.add('open');
+    btn.innerHTML='📖 Hide Quiz &nbsp;<span class="arr">▼</span>';
+    if(!quizState[tid]) startQuiz(tid);
+  }
+}
+
+function startQuiz(tid){
+  const topic=TOPICS.find(t=>t.id===tid);
+  const picked=pickN(topic.questions,5);
+  const prepped=picked.map(q=>prepQ(q));
+  quizState[tid]={questions:prepped,answered:0,total:5,score:0};
+  renderQuiz(tid);
+}
+
+function prepQ(q){
+  const opts=[...q.options];
+  shuffle(opts);
+  return {text:q.text,options:opts,correct:opts.indexOf(q.correctText),explanation:q.explanation,answered:false};
+}
+
+function renderQuiz(tid){
+  const area=document.getElementById('qa_'+tid);
+  const state=quizState[tid];
+  let html='';
+  state.questions.forEach((q,qi)=>{
+    html+=`<div class="q-block" id="${tid}_q${qi}">
+      <div class="q-num">Question ${qi+1} of ${state.total}</div>
+      <div class="q-text">${q.text}</div>
+      <ul class="opts">`;
+    q.options.forEach((opt,oi)=>{
+      html+=`<li class="opt-item"><label class="opt-lbl" id="${tid}_q${qi}_o${oi}">
+        <input type="radio" name="${tid}_q${qi}" value="${oi}" onchange="handleAnswer('${tid}',${qi},${oi})">
+        ${opt}</label></li>`;
+    });
+    html+=`</ul><div class="explanation" id="${tid}_q${qi}_exp">${q.explanation}</div></div>`;
+  });
+  html+=`<div class="score-bar" id="${tid}_score"></div>
+  <div class="btn-row" id="${tid}_retry_row" style="display:none;">
+    <button class="btn btn-retry" onclick="retryQuiz('${tid}')">🔄 Try Again — New Questions</button>
+  </div>`;
+  area.innerHTML=html;
+}
+
+function handleAnswer(tid,qi,oi){
+  const state=quizState[tid];
+  const q=state.questions[qi];
+  if(q.answered) return;
+  q.answered=true; state.answered++;
+  const block=document.getElementById(`${tid}_q${qi}`);
+  block.querySelectorAll('.opt-lbl').forEach((lbl,i)=>{
+    lbl.classList.add('disabled');
+    lbl.querySelector('input').disabled=true;
+    if(i===q.correct) lbl.classList.add(oi===q.correct?'correct':'show-correct');
+  });
+  const sel=document.getElementById(`${tid}_q${qi}_o${oi}`);
+  if(oi!==q.correct) sel.classList.add('wrong');
+  else state.score++;
+  document.getElementById(`${tid}_q${qi}_exp`).classList.add('show');
+  if(state.answered===state.total) showQuizScore(tid);
+}
+
+function showQuizScore(tid){
+  const {score,total}=quizState[tid];
+  const pct=Math.round((score/total)*100);
+  const emoji=pct===100?'🌟':pct>=80?'✅':pct>=60?'👍':pct>=40?'📖':'💪';
+  const msg=pct===100?'Perfect score!':pct>=80?'Great work!':pct>=60?'Good effort — review the ones you missed':pct>=40?'Keep revising this topic':'Review this topic carefully';
+  const bar=document.getElementById(tid+'_score');
+  bar.innerHTML=`${emoji} You scored <span class="snum">${score}/${total}</span> — ${msg}`;
+  bar.classList.add('show');
+  document.getElementById(tid+'_retry_row').style.display='flex';
+}
+
+function retryQuiz(tid){
+  delete quizState[tid];
+  startQuiz(tid);
+}
+
+// ─── MOCK TEST (25 QUESTIONS) ─────────────────────────────────────────────
+// Strategy: pick 3 from each of 8 topics = 24, then 1 bonus from a random topic = 25
+let mockState=null;
+
+function buildMockSection(){
+  const wrap=document.getElementById('mockWrap');
+  wrap.innerHTML=`
+  <div class="mock-section" id="mockSection">
+    <div class="mock-head">
+      <h2>🎓 Mock Exam — Full Module Test</h2>
+      <p>28 questions across all 9 topics &bull; Answer all, then submit to see results &amp; explanations</p>
+    </div>
+    <div class="mock-body" id="mockBody">
+      <div style="text-align:center;padding:1.5rem 0;">
+        <p style="color:var(--muted);margin-bottom:1rem;font-size:.9rem;">Answer all 28 questions then click Submit. All answers and explanations will be revealed.</p>
+        <button class="btn btn-prim" style="font-size:1rem;padding:.8rem 2rem;" onclick="startMock()">▶ Start Mock Exam</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function startMock(){
+  // 3 per topic = 24, + 1 bonus from a random topic = 25
+  const groups=TOPICS.map(t=>({
+    topicTitle:t.title,
+    topicNum:t.num,
+    questions:pickN(t.questions,3).map(q=>prepQ(q))
+  }));
+  // add 1 bonus question from a random topic (avoid duplication by picking from remaining)
+  const bonusTopic=TOPICS[Math.floor(Math.random()*TOPICS.length)];
+  const usedTexts=new Set(groups[TOPICS.indexOf(bonusTopic)].questions.map(q=>q.text));
+  const remaining=bonusTopic.questions.filter(q=>!usedTexts.has(q.text));
+  if(remaining.length>0){
+    const bonusGroup=groups[TOPICS.indexOf(bonusTopic)];
+    bonusGroup.questions.push(prepQ(remaining[Math.floor(Math.random()*remaining.length)]));
+  } else {
+    // fallback: add from any other topic
+    const fallbackTopic=TOPICS[(TOPICS.indexOf(bonusTopic)+1)%TOPICS.length];
+    const fbGroup=groups[(TOPICS.indexOf(bonusTopic)+1)%TOPICS.length];
+    const usedFB=new Set(fbGroup.questions.map(q=>q.text));
+    const fbRemaining=fallbackTopic.questions.filter(q=>!usedFB.has(q.text));
+    if(fbRemaining.length>0) fbGroup.questions.push(prepQ(fbRemaining[0]));
+  }
+  mockState={groups,submitted:false};
+  renderMock();
+}
+
+function renderMock(){
+  const body=document.getElementById('mockBody');
+  let html='<form id="mockForm">';
+  let qGlobal=0;
+  let totalQ=mockState.groups.reduce((sum,g)=>sum+g.questions.length,0);
+  mockState.groups.forEach(g=>{
+    html+=`<div class="mock-topic-sep">Topic ${g.topicNum}: ${g.topicTitle}</div>`;
+    g.questions.forEach((q)=>{
+      qGlobal++;
+      html+=`<div class="q-block" id="mq${qGlobal}">
+        <div class="q-num">Question ${qGlobal} of ${totalQ}</div>
+        <div class="q-text">${q.text}</div>
+        <ul class="opts">`;
+      q.options.forEach((opt,oi)=>{
+        html+=`<li class="opt-item"><label class="opt-lbl" id="mq${qGlobal}_o${oi}">
+          <input type="radio" name="mq${qGlobal}" value="${oi}">
+          ${opt}</label></li>`;
+      });
+      html+=`</ul><div class="explanation" id="mq${qGlobal}_exp">${q.explanation}</div></div>`;
+    });
+  });
+  html+=`</form>
+  <div class="btn-row" style="margin-top:1rem;">
+    <button class="btn btn-prim" style="font-size:.95rem;" onclick="submitMock()">📋 Submit Mock Exam</button>
+  </div>
+  <div class="final-score" id="finalScore"></div>
+  <div class="btn-row" id="mockRetryRow" style="display:none;margin-top:.5rem;">
+    <button class="btn btn-retry" onclick="startMock()">🔄 Retry Mock — New Question Set</button>
+  </div>`;
+  body.innerHTML=html;
+}
+
+function submitMock(){
+  if(mockState.submitted) return;
+  mockState.submitted=true;
+  let qGlobal=0; let score=0;
+  let total=mockState.groups.reduce((s,g)=>s+g.questions.length,0);
+  mockState.groups.forEach(g=>{
+    g.questions.forEach(q=>{
+      qGlobal++;
+      const block=document.getElementById('mq'+qGlobal);
+      const selected=block.querySelector(`input[name="mq${qGlobal}"]:checked`);
+      const oi=selected?parseInt(selected.value):-1;
+      block.querySelectorAll('.opt-lbl').forEach((lbl,i)=>{
+        lbl.classList.add('disabled');
+        const inp=lbl.querySelector('input'); if(inp) inp.disabled=true;
+        if(i===q.correct) lbl.classList.add(oi===q.correct?'correct':'show-correct');
+      });
+      if(oi!==-1){
+        const selLbl=document.getElementById(`mq${qGlobal}_o${oi}`);
+        if(oi!==q.correct&&selLbl) selLbl.classList.add('wrong');
+      }
+      if(oi===q.correct) score++;
+      document.getElementById(`mq${qGlobal}_exp`).classList.add('show');
+    });
+  });
+  const pct=Math.round((score/total)*100);
+  const grade=pct>=80?'Distinction':pct>=70?'Merit':pct>=50?'Pass':pct>=40?'Borderline Pass':'Needs Revision';
+  const emoji=pct>=80?'🌟':pct>=70?'✅':pct>=50?'👍':pct>=40?'📖':'💪';
+  const feedback=pct>=80?'Outstanding — you have a strong command of all module topics.':
+    pct>=70?'Very good — review the questions you missed and you will be fully exam-ready.':
+    pct>=50?'Good foundation — go back to the topics where you dropped marks and use the mini-quizzes.':
+    pct>=40?'Keep revising — work through each topic section and quiz carefully before your exam.':
+    'Review all topics using the notes and mini-quizzes above before attempting the mock again.';
+  const fs=document.getElementById('finalScore');
+  fs.innerHTML=`${emoji}<div class="big">${score}/${total}</div>
+    <div class="grade">${pct}% — ${grade}</div>
+    <div class="feedback">${feedback}</div>`;
+  fs.classList.add('show');
+  document.getElementById('mockRetryRow').style.display='flex';
+  fs.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────
+buildNav();
+buildTopics();
+buildMockSection();
+</script>
+
+</body>
+</html>
